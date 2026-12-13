@@ -99,6 +99,7 @@
       "space": "주방",
       "price": 6900,
       "image": "images/03.jpg",
+      "imagePosition": "center 0%",
       "type": "coupang",
       "format": "reels",
       "link": "https://link.coupang.com/a/jpzKKdAhZQ",

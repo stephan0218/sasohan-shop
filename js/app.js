@@ -76,13 +76,14 @@
   }
 
   function mediaHtml(p, cls, badge) {
-    // 사진 칸은 원본(릴스 커버 9:16)과 같은 비율. 3:4 카드뉴스도 contain이라 잘리지 않아요
+    // 사진 칸은 인스타 그리드와 같은 3:4. 9:16 릴스 커버는 위아래가 잘리니 훅 문구가 걸리면 imagePosition으로 맞춰요
+    var pos = p.imagePosition ? ' style="object-position:' + esc(p.imagePosition) + '"' : "";
     return (
       '<div class="' + cls + (p.image ? " has-image" : " is-empty") + '">' +
         '<div class="placeholder" aria-hidden="true"><span class="placeholder-mark">SASOHAN</span></div>' +
         (badge ? '<span class="no-badge">NO. ' + pad2(p.no) + "</span>" : "") +
         (p.image
-          ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove(\'has-image\');this.parentNode.classList.add(\'is-empty\');this.remove()">'
+          ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"' + pos + ' onerror="this.parentNode.classList.remove(\'has-image\');this.parentNode.classList.add(\'is-empty\');this.remove()">'
           : "") +
       "</div>"
     );
