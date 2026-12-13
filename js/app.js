@@ -2,19 +2,9 @@
   "use strict";
 
   var cfg = window.SASOHAN_CONFIG || {};
-  var SPACE_ORDER = ["주방", "욕실", "현관", "옷장", "거실", "다용도실", "침실", "베란다", "창문"];
-  var ALL = "전체";
-
-  // 공간 영문 라벨 (작은 대문자 라벨용)
-  var SPACE_EN = {
-    "전체": "ALL", "주방": "KITCHEN", "욕실": "BATHROOM", "현관": "ENTRANCE", "옷장": "CLOSET",
-    "거실": "LIVING", "다용도실": "UTILITY", "침실": "BEDROOM", "베란다": "BALCONY", "창문": "WINDOW"
-  };
-  function spaceEn(space) { return SPACE_EN[space] || String(space || "").toUpperCase(); }
   function pad2(n) { return n < 10 ? "0" + n : String(n); }
 
   var listEl = document.getElementById("list");
-  var chipsEl = document.getElementById("chips");
   var form = document.getElementById("search");
   var input = document.getElementById("search-input");
   var clearBtn = document.getElementById("search-clear");
@@ -25,7 +15,7 @@
   var detailFoot = document.getElementById("detail-foot");
 
   var products = [];
-  var currentSpace = ALL;
+  var sections = [];          // [{ id, name, desc, order, products: [번호...] }]
   var searchTimer = null;
   var trackTimer = null;
   var openNo = null;          // 지금 열린 상세 번호
@@ -114,14 +104,14 @@
   }
 
   // 목록 타일: 이미지 → 라벨 → 제목 → 한 줄 설명 → 가격 → [구매하기] [자세히 보기 ›] → 출처
-  function tileHtml(p) {
+  function tileHtml(p, withId) {
     return (
-      '<article class="tile" id="no-' + p.no + '" data-no="' + p.no + '">' +
+      '<article class="tile"' + (withId === false ? "" : ' id="no-' + p.no + '"') + ' data-no="' + p.no + '">' +
         '<a class="tile-link tile-image" href="#' + p.no + '" data-no="' + p.no + '" tabindex="-1" aria-hidden="true">' +
           mediaHtml(p, "tile-media") +
         "</a>" +
         '<p class="tile-label">' + esc(labelText(p)) + "</p>" +
-        '<h2 class="tile-title">' + esc(p.title) + "</h2>" +
+        '<h3 class="tile-title">' + esc(p.title) + "</h3>" +
         '<p class="tile-desc">' + esc(p.problem) + "</p>" +
         '<p class="tile-price">' + (hasPrice(p) ? won(p.price) : "&nbsp;") + "</p>" +
         '<div class="tile-actions">' +
@@ -149,6 +139,7 @@
         '<p class="product-name">' + esc(name) + "</p>" +
         altHtml(p) +
         (p.imageNote ? '<p class="image-note">' + esc(p.imageNote) + "</p>" : "") +
+        relatedHtml(p) +
       "</div>"
     );
   }
@@ -187,34 +178,92 @@
     );
   }
 
+  // ---------- 섹션: 방금 올라온 편 + 큐레이션 ----------
+  var LATEST_COUNT = 3;
+  var RELATED_COUNT = 3;
+
+  // 살 수 있는 것 먼저, "준비 중"은 뒤로. 그 안에서는 넘겨받은 순서 그대로(sort가 안정적이라)
+  function buyableFirst(list) {
+    return list.slice().sort(function (a, b) { return (hasLink(b) ? 1 : 0) - (hasLink(a) ? 1 : 0); });
+  }
+  function sectionProducts(s) {
+    return buyableFirst((s.products || []).map(findByNo).filter(Boolean));
+  }
+  // 업로드 최신순(date, 없으면 번호 큰 순), 구매 가능 우선
+  function latestProducts() {
+    var byNew = products.slice().sort(function (a, b) {
+      return String(b.date || "").localeCompare(String(a.date || "")) || b.no - a.no;
+    });
+    return buyableFirst(byNew).slice(0, LATEST_COUNT);
+  }
+  function sectionsOf(no) {
+    return sections.filter(function (s) { return (s.products || []).indexOf(no) >= 0; });
+  }
+
+  // 한 상품이 여러 섹션에 나와도 id="no-N"은 처음 나온 타일에만 붙여요
+  function sectionHtml(s, items, seen, cls) {
+    return (
+      '<section class="sit' + (cls ? " " + cls : "") + '" aria-labelledby="sec-' + esc(s.id) + '">' +
+        '<div class="sit-head">' +
+          '<h2 class="sit-title" id="sec-' + esc(s.id) + '">' + esc(s.name) + "</h2>" +
+          (s.desc ? '<p class="sit-desc">' + esc(s.desc) + "</p>" : "") +
+        "</div>" +
+        '<div class="sit-row is-scroll">' +
+          items.map(function (p) {
+            var first = !seen[p.no];
+            seen[p.no] = true;
+            return tileHtml(p, first);
+          }).join("") +
+        "</div>" +
+      "</section>"
+    );
+  }
+
   function renderList() {
-    var shown = products.filter(function (p) { return currentSpace === ALL || p.space === currentSpace; });
-    listEl.innerHTML = shown.length
-      ? shown.map(tileHtml).join("")
-      : '<p class="empty">이 공간의 해결템은 아직 준비 중이에요.</p>';
+    var seen = {};
+    var html = sectionHtml({ id: "latest", name: "방금 올라온 편", desc: "릴스에서 방금 본 그 상품, 여기 있어요." }, latestProducts(), seen, "is-latest");
+    html += sections.map(function (s) {
+      var items = sectionProducts(s);
+      return items.length ? sectionHtml(s, items, seen) : "";
+    }).join("");
+    // 어느 섹션에도 안 묶인 상품은 맨 뒤 "그 밖의 해결템"으로
+    var rest = products.filter(function (p) { return !sectionsOf(p.no).length; });
+    if (rest.length) html += sectionHtml({ id: "etc", name: "그 밖의 해결템", desc: "" }, rest, seen);
+    listEl.innerHTML = products.length ? html : '<p class="empty">해결템을 준비 중이에요.</p>';
     if (openNo != null) markTile(openNo);
   }
 
-  function renderChips() {
-    var counts = {};
-    products.forEach(function (p) { counts[p.space] = (counts[p.space] || 0) + 1; });
-    var spaces = Object.keys(counts).sort(function (a, b) {
-      var ia = SPACE_ORDER.indexOf(a), ib = SPACE_ORDER.indexOf(b);
-      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b, "ko");
-    });
-    var items = [[ALL, products.length]].concat(spaces.map(function (s) { return [s, counts[s]]; }));
-    chipsEl.innerHTML = items.map(function (it) {
-      return '<button type="button" class="chip" data-space="' + esc(it[0]) + '" aria-pressed="' + (it[0] === currentSpace) + '">' +
-        esc(it[0]) + '<span class="count">' + it[1] + "</span></button>";
-    }).join("");
+  // 같이 많이 보는 것: 같은 섹션의 다른 상품(구매 가능 우선), 모자라면 다른 섹션에서 채워요
+  function relatedProducts(p) {
+    var picked = [], seen = {};
+    seen[p.no] = true;
+    function add(list) {
+      list.forEach(function (q) {
+        if (picked.length < RELATED_COUNT && !seen[q.no]) { seen[q.no] = true; picked.push(q); }
+      });
+    }
+    var own = [];
+    sectionsOf(p.no).forEach(function (s) { own = own.concat(sectionProducts(s)); });
+    add(buyableFirst(own));
+    if (picked.length < RELATED_COUNT) {
+      var others = [];
+      sections.forEach(function (s) { others = others.concat(sectionProducts(s)); });
+      add(buyableFirst(others.length ? others : products));
+    }
+    return picked;
   }
-
-  function setSpace(space) {
-    currentSpace = space;
-    chipsEl.querySelectorAll(".chip").forEach(function (c) {
-      c.setAttribute("aria-pressed", String(c.getAttribute("data-space") === space));
-    });
-    renderList();
+  function relatedHtml(p) {
+    var list = relatedProducts(p);
+    if (!list.length) return "";
+    return '<div class="related"><p class="section-title">같이 많이 보는 것</p><ul class="related-list">' +
+      list.map(function (q) {
+        return '<li><a class="related-item" href="#' + q.no + '" data-from="' + p.no + '" data-to="' + q.no + '">' +
+          mediaHtml(q, "related-media") +
+          '<span class="related-label">NO. ' + pad2(q.no) + "</span>" +
+          '<span class="related-title">' + esc(q.title) + "</span>" +
+          '<span class="related-price">' + (hasPrice(q) ? won(q.price) : hasLink(q) ? "&nbsp;" : "준비 중") + "</span>" +
+        "</a></li>";
+      }).join("") + "</ul></div>";
   }
 
   // ---------- detail sheet ----------
@@ -225,25 +274,25 @@
 
   function markTile(no) {
     listEl.querySelectorAll(".tile.is-target").forEach(function (t) { t.classList.remove("is-target"); });
-    var tile = document.getElementById("no-" + no);
-    if (tile) tile.classList.add("is-target");
-    return tile;
+    var tiles = listEl.querySelectorAll('.tile[data-no="' + no + '"]');
+    tiles.forEach(function (t) { t.classList.add("is-target"); });
+    return tiles[0] || null;
   }
 
   function notFound(no) {
-    var max = products.length ? products[0].no : 0;
+    var max = products.reduce(function (m, p) { return Math.max(m, p.no); }, 0);
     msgEl.textContent = no + "번은 아직 없어요. 1~" + max + "번까지 있어요.";
   }
 
-  // opts.source: tile | search | deeplink | hash, opts.push: history에 #N 쌓기
+  // opts.source: tile | search | deeplink | hash | related, opts.push: history에 #N 쌓기
   function openDetail(no, opts) {
     opts = opts || {};
     var p = findByNo(no);
     if (!p) { notFound(no); return false; }
     msgEl.textContent = "";
-    if (currentSpace !== ALL && p.space !== currentSpace) setSpace(ALL);
     var tile = markTile(no);
-    if (tile) tile.scrollIntoView({ block: "center" });
+    // 가로로 넘기는 줄 안에 있으면 그 줄도 타일이 보이게 같이 밀어요
+    if (tile) tile.scrollIntoView({ block: "center", inline: "center" });
 
     if (opts.push) {
       try { history.pushState({ detail: no }, "", urlWithHash(no)); openedByPush = true; } catch (e) {}
@@ -290,6 +339,15 @@
   detailClose.addEventListener("click", closeDetail);
   detailEl.addEventListener("click", function (e) {
     if (e.target === detailEl || e.target.hasAttribute("data-close")) { closeDetail(); return; }
+    var rel = e.target.closest("a.related-item");
+    if (rel) {
+      e.preventDefault();
+      var from = parseInt(rel.getAttribute("data-from"), 10), to = parseInt(rel.getAttribute("data-to"), 10);
+      track("related_click", { from: from, to: to });
+      // 시트는 열린 채로 내용만 바꿔요. 주소는 #to로 바꾸고(쌓지 않음), 닫으면 처음처럼 돌아가요
+      openDetail(to, { source: "related", replace: true });
+      return;
+    }
     var a = e.target.closest("a.buy-btn, a.alt-link");
     if (a) trackBuy(a);
   });
@@ -360,15 +418,6 @@
     markTile(-1);
   });
 
-  chipsEl.addEventListener("click", function (e) {
-    var chip = e.target.closest(".chip");
-    if (!chip) return;
-    var space = chip.getAttribute("data-space");
-    if (space === currentSpace) return;
-    setSpace(space);
-    track("filter", { space: space });
-  });
-
   // 구매 클릭: 그리드(source=grid)와 상세(source=detail), 대표(variant=main)와 다른 선택지(alt-N)를 나눠 기록. 이동은 링크 기본 동작(새 탭)
   function trackBuy(a) {
     var p = findByNo(parseInt(a.getAttribute("data-no"), 10));
@@ -393,8 +442,11 @@
   fetch(cfg.dataUrl || "data/products.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
-      products = data.slice().sort(function (a, b) { return b.no - a.no; });
-      renderChips();
+      // products.json: { sections: [...], products: [...] }. 예전 배열 형식도 읽어요
+      var list = Array.isArray(data) ? data : (data.products || []);
+      sections = (Array.isArray(data) ? [] : (data.sections || [])).slice()
+        .sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+      products = list.slice().sort(function (a, b) { return b.no - a.no; });
       renderList();
       var no = initialNo();
       if (no != null) {

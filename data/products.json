@@ -1,309 +1,341 @@
-[
-  {
-    "no": 1,
-    "title": "자석 케이블 홀더",
-    "brand": "디포아",
-    "option": "6개입",
-    "problem": "책상 뒤로 떨어진 충전선, 매번 허리 숙여 줍고 계세요?",
-    "solution": "자석으로 붙는 360도 회전형 케이블 홀더에 톡 끼워 두세요.",
-    "tip": [
-      "붙이기 전에 책상 먼지·유분부터 닦아 주세요. 접착력 차이가 커요.",
-      "360도 돌아가서 꽂은 채로 당겨도 선이 꺾이지 않아요."
-    ],
-    "badges": [
-      "후기 140여 개",
-      "360도 회전"
-    ],
-    "space": "거실",
-    "price": 8600,
-    "image": "images/01.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "https://link.coupang.com/a/jpzIRU9JS0",
-    "channel": "sasohan-01",
-    "date": "2026-12-01"
-  },
-  {
-    "no": 2,
-    "title": "무타공 청소도구 걸이",
-    "brand": "코멧 홈",
-    "option": "4개입",
-    "problem": "밀대랑 걸레, 벽에 세워두면 자꾸 넘어지죠?",
-    "solution": "밀어 넣으면 롤러가 손잡이를 잡아주는 무타공 청소도구 걸이예요.",
-    "tip": [
-      "벽면 물기·먼지를 닦고 24시간 말린 뒤 붙여 주세요.",
-      "타일·유리처럼 매끈한 면에 붙여야 오래 가요. 벽지·도배면은 약해요."
-    ],
-    "badges": [
-      "무타공",
-      "후기 1만 개+"
-    ],
-    "space": "다용도실",
-    "price": 4010,
-    "image": "images/02.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "https://link.coupang.com/a/jpzJW2INSS",
-    "channel": "sasohan-02",
-    "date": "2026-12-02"
-  },
-  {
-    "no": 3,
-    "title": "2단 채소 세척 바구니",
-    "brand": "",
-    "option": "",
-    "problem": "채소 씻을 때마다 채반·대야 따로 꺼내고 계세요?",
-    "solution": "채반 두 개가 겹쳐지는 2단 세척 바구니라, 채반째 들면 물이 아래로 빠져요.",
-    "tip": [
-      "작은 채반은 따로 빼서 콩·베리처럼 작은 것만 담기 좋아요.",
-      "설거지한 그릇도 같이 담아 물만 빼면 정리 끝이에요."
-    ],
-    "badges": [
-      "2단 채반"
-    ],
-    "space": "주방",
-    "price": 6900,
-    "image": "images/03.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "https://link.coupang.com/a/jpzKKdAhZQ",
-    "channel": "sasohan-03",
-    "date": "2026-12-03"
-  },
-  {
-    "no": 4,
-    "title": "길이조절 신발장 정리대",
-    "brand": "루만",
-    "option": "75×20×15cm · 화이트 2개",
-    "problem": "신발장 한 칸, 위쪽은 빈 공간으로 남죠?",
-    "solution": "칸 안에 걸쳐서 한 칸을 두 칸으로 쓰는 길이조절 선반이에요.",
-    "tip": [
-      "42~75cm까지 늘어나요. 칸 폭을 재고 양쪽에 1cm씩 여유를 두면 덜 흔들려요.",
-      "선반 때문에 문이 안 닫히면 경첩을 한 칸 조절하면 대부분 해결돼요."
-    ],
-    "badges": [
-      "상품평 3,172",
-      "42~75cm 조절"
-    ],
-    "space": "현관",
-    "price": 12900,
-    "image": "images/04.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "TODO",
-    "channel": "sasohan-04",
-    "date": "2026-12-04"
-  },
-  {
-    "no": 5,
-    "title": "싱크대 하부 2단 슬라이딩 선반",
-    "brand": "ZOZOFO",
-    "option": "",
-    "problem": "싱크대 아래 안쪽 절반, 손이 안 닿죠?",
-    "solution": "배수관을 피해 아래 칸이 앞으로 빠져나오는 2단 선반이에요.",
-    "tip": [
-      "배수관을 피해 폭을 재고, 50~90cm 안에서 양쪽에 5cm씩 여유를 두세요.",
-      "높이는 2단계로만 조절돼요. 아래 칸에 가장 큰 냄비가 들어가는지 먼저 확인하세요."
-    ],
-    "badges": [
-      "폭 50~90cm"
-    ],
-    "space": "주방",
-    "price": 16850,
-    "image": "images/05.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "TODO",
-    "channel": "sasohan-05",
-    "date": "2026-12-05"
-  },
-  {
-    "no": 6,
-    "title": "옷장 분층 선반",
-    "brand": "플랜와이",
-    "option": "",
-    "problem": "옷장 위쪽 절반, 아직도 비워두세요?",
-    "solution": "옷장 칸에 한 층을 더 만들어 주는 메쉬 선반이에요.",
-    "tip": [
-      "옷장 안쪽 폭을 재고, 최대로 늘린 길이에서 1~2cm 여유를 두면 문에 안 걸려요.",
-      "한 칸에 하나만 넣어 높이를 확인한 뒤 추가로 주문하는 게 안전해요."
-    ],
-    "badges": [
-      "메쉬"
-    ],
-    "space": "옷장",
-    "price": 18410,
-    "image": "images/06.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "https://link.coupang.com/a/jpzONIcN0C",
-    "channel": "sasohan-06",
-    "date": "2026-12-06"
-  },
-  {
-    "no": 7,
-    "title": "냉장고 옆 틈새 수납 랙",
-    "brand": "하우스레시피",
-    "option": "이동식 트롤리 4단 화이트",
-    "problem": "냉장고 옆 15cm 틈, 그냥 버리고 계셨어요?",
-    "solution": "틈에 4단 슬림 랙을 세워 두고, 바구니째 꺼내 써요.",
-    "tip": [
-      "주문 전에 틈 폭과 냉장고 문이 열리는 방향을 재고 제품 폭과 비교해 보세요.",
-      "무거운 유리병보다 상온 간식·키친타월·음료 위주로 채우세요."
-    ],
-    "badges": [
-      "4단"
-    ],
-    "space": "주방",
-    "price": 13200,
-    "image": "images/07.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "https://link.coupang.com/a/jpzPL63sc0",
-    "channel": "sasohan-07",
-    "date": "2026-12-07"
-  },
-  {
-    "no": 8,
-    "title": "무타공 헤어드라이어 거치대",
-    "brand": "비쉴드",
-    "option": "",
-    "problem": "드라이기 둘 곳이 없어 세면대 위에 엎어두죠?",
-    "solution": "타일에 붙이는 무타공 거치대에 걸고, 각도를 돌려 두 손 자유롭게 말려요.",
-    "tip": [
-      "벽지 말고 타일·유리·화장대처럼 매끈한 면에만 붙여요.",
-      "붙인 뒤 24시간은 그대로 두고 다음 날부터 쓰세요."
-    ],
-    "badges": [
-      "무타공",
-      "내하중 약 1kg"
-    ],
-    "space": "욕실",
-    "price": 14500,
-    "image": "images/08.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "https://link.coupang.com/a/jpzQBqdhMO",
-    "channel": "sasohan-08",
-    "date": "2026-12-09"
-  },
-  {
-    "no": 9,
-    "title": "싱크대 뒤 틈새 물빠짐 거치대",
-    "brand": "투데이리빙",
-    "option": "2종 세트",
-    "problem": "수전 뒤 좁은 자리, 그냥 비워두고 계셨어요?",
-    "solution": "개수대 위에 걸쳐 두는 미니 건조대에 접시는 세우고, 수세미·세제는 옆 칸에 둬요.",
-    "tip": [
-      "실리콘 고무를 끼워 걸치면 밀리지 않는다는 후기가 있어요.",
-      "길이 조절이 넉넉해서 싱크대 폭에 맞춰 쓸 수 있어요."
-    ],
-    "badges": [
-      "본체 약 29cm",
-      "길이 조절"
-    ],
-    "space": "주방",
-    "price": 16800,
-    "image": "images/09.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "https://link.coupang.com/a/jkZbQWyZAO",
-    "channel": "sasohan-09",
-    "date": "2026-12-08",
-    "alternatives": [
-      {
-        "label": "다다리빙 걸이형 주방 선반 2단 세트",
-        "link": "https://link.coupang.com/a/jkZaIcXCF2"
-      }
-    ]
-  },
-  {
-    "no": 10,
-    "title": "전자레인지 위 2단 선반",
-    "brand": "오브민",
-    "option": "블랙 40~60×36.5×46cm",
-    "problem": "전자레인지 위, 그냥 비워두고 계셨죠?",
-    "solution": "2단 선반을 얹으면 밥솥·전기포트가 조리대에서 사라지고, 옆 후크 6개에 주걱·국자도 걸어요.",
-    "tip": [
-      "나사를 처음부터 꽉 조이면 어긋나요. 폭과 높이를 먼저 맞추고 마지막에 조이세요.",
-      "앞쪽 기둥이 없어서 위에는 밥솥·주전자처럼 가벼운 조리기기 위주로 두는 게 좋아요."
-    ],
-    "badges": [
-      "상품평 4,722",
-      "폭 40~60cm"
-    ],
-    "space": "주방",
-    "price": 10670,
-    "image": "images/10.jpg",
-    "type": "coupang",
-    "format": "reels",
-    "link": "https://link.coupang.com/a/jmL9nq5TK8",
-    "channel": "sasohan-10",
-    "date": "2026-12-10",
-    "alternatives": [
-      {
-        "label": "루바인 길이조절 전자레인지 선반 블랙",
-        "link": "https://link.coupang.com/a/jmMcetoGxU"
-      }
-    ]
-  },
-  {
-    "no": 11,
-    "title": "창문 틈 풍지판",
-    "brand": "",
-    "option": "",
-    "problem": "창문 꼭 닫았는데 창가만 서늘하죠?",
-    "solution": "겹치는 창문 위아래 틈에 카드만 한 풍지판을 붙여 외풍을 막아요.",
-    "tip": [
-      "붙이기 전에 레일 먼지·물기부터 닦아요.",
-      "창마다 틈이 달라요. 부직포 부분을 가위로 맞춰 쓰세요."
-    ],
-    "badges": [
-      "후기 800개"
-    ],
-    "space": "창문",
-    "price": null,
-    "image": "images/11.jpg",
-    "type": "coupang",
-    "format": "cardnews",
-    "link": "TODO",
-    "channel": "sasohan-11",
-    "date": ""
-  },
-  {
-    "no": 12,
-    "title": "스위치 커버",
-    "brand": "",
-    "option": "",
-    "problem": "매일 누르는 스위치, 어느새 누렇게 변했죠?",
-    "solution": "전기 작업 없이 기존 스위치 위에 씌우는 커버예요.",
-    "tip": [],
-    "badges": [],
-    "space": "현관",
-    "price": null,
-    "image": "images/12.jpg",
-    "type": "coupang",
-    "format": "cardnews",
-    "link": "TODO",
-    "channel": "sasohan-12",
-    "date": "",
-    "imageNote": "카드 속 사진은 연출 이미지예요.",
-    "sizeGuide": {
-      "title": "사기 전에 재보세요",
-      "rows": [
-        [
-          "스위치판 가로",
-          "8.2cm 이하"
-        ],
-        [
-          "스위치판 세로",
-          "12~12.7cm"
-        ],
-        [
-          "벽에서 튀어나온 두께",
-          "0.4~0.9cm"
-        ]
-      ]
+{
+  "sections": [
+    {
+      "id": "ready",
+      "name": "아침·외출 준비",
+      "desc": "나가기 전 10분, 자꾸 뭔가 걸리적거릴 때.",
+      "order": 1,
+      "products": [8, 6, 4]
+    },
+    {
+      "id": "kitchen",
+      "name": "주방 정리",
+      "desc": "조리대는 좁고, 둘 데는 늘 모자랄 때.",
+      "order": 2,
+      "products": [10, 5, 7, 3, 9]
+    },
+    {
+      "id": "scattered",
+      "name": "자꾸 흩어지는 것들",
+      "desc": "충전선도 밀대도, 쓰고 나면 어디 갔는지 모를 때.",
+      "order": 3,
+      "products": [1, 2]
+    },
+    {
+      "id": "cold",
+      "name": "날 추워질 때",
+      "desc": "창은 닫았는데 서늘하고, 집이 칙칙해 보일 때.",
+      "order": 4,
+      "products": [11, 12]
     }
-  }
-]
+  ],
+  "products": [
+    {
+      "no": 1,
+      "title": "자석 케이블 홀더",
+      "brand": "디포아",
+      "option": "6개입",
+      "problem": "책상 뒤로 떨어진 충전선, 매번 허리 숙여 줍고 계세요?",
+      "solution": "자석으로 붙는 360도 회전형 케이블 홀더에 톡 끼워 두세요.",
+      "tip": [
+        "붙이기 전에 책상 먼지·유분부터 닦아 주세요. 접착력 차이가 커요.",
+        "360도 돌아가서 꽂은 채로 당겨도 선이 꺾이지 않아요."
+      ],
+      "badges": [
+        "후기 140여 개",
+        "360도 회전"
+      ],
+      "space": "거실",
+      "price": 8600,
+      "image": "images/01.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jpzIRU9JS0",
+      "channel": "sasohan-01",
+      "date": "2026-12-01"
+    },
+    {
+      "no": 2,
+      "title": "무타공 청소도구 걸이",
+      "brand": "코멧 홈",
+      "option": "4개입",
+      "problem": "밀대랑 걸레, 벽에 세워두면 자꾸 넘어지죠?",
+      "solution": "밀어 넣으면 롤러가 손잡이를 잡아주는 무타공 청소도구 걸이예요.",
+      "tip": [
+        "벽면 물기·먼지를 닦고 24시간 말린 뒤 붙여 주세요.",
+        "타일·유리처럼 매끈한 면에 붙여야 오래 가요. 벽지·도배면은 약해요."
+      ],
+      "badges": [
+        "무타공",
+        "후기 1만 개+"
+      ],
+      "space": "다용도실",
+      "price": 4010,
+      "image": "images/02.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jpzJW2INSS",
+      "channel": "sasohan-02",
+      "date": "2026-12-02"
+    },
+    {
+      "no": 3,
+      "title": "2단 채소 세척 바구니",
+      "brand": "",
+      "option": "",
+      "problem": "채소 씻을 때마다 채반·대야 따로 꺼내고 계세요?",
+      "solution": "채반 두 개가 겹쳐지는 2단 세척 바구니라, 채반째 들면 물이 아래로 빠져요.",
+      "tip": [
+        "작은 채반은 따로 빼서 콩·베리처럼 작은 것만 담기 좋아요.",
+        "설거지한 그릇도 같이 담아 물만 빼면 정리 끝이에요."
+      ],
+      "badges": [
+        "2단 채반"
+      ],
+      "space": "주방",
+      "price": 6900,
+      "image": "images/03.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jpzKKdAhZQ",
+      "channel": "sasohan-03",
+      "date": "2026-12-03"
+    },
+    {
+      "no": 4,
+      "title": "길이조절 신발장 정리대",
+      "brand": "루만",
+      "option": "75×20×15cm · 화이트 2개",
+      "problem": "신발장 한 칸, 위쪽은 빈 공간으로 남죠?",
+      "solution": "칸 안에 걸쳐서 한 칸을 두 칸으로 쓰는 길이조절 선반이에요.",
+      "tip": [
+        "42~75cm까지 늘어나요. 칸 폭을 재고 양쪽에 1cm씩 여유를 두면 덜 흔들려요.",
+        "선반 때문에 문이 안 닫히면 경첩을 한 칸 조절하면 대부분 해결돼요."
+      ],
+      "badges": [
+        "상품평 3,172",
+        "42~75cm 조절"
+      ],
+      "space": "현관",
+      "price": 12900,
+      "image": "images/04.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-04",
+      "date": "2026-12-04"
+    },
+    {
+      "no": 5,
+      "title": "싱크대 하부 2단 슬라이딩 선반",
+      "brand": "ZOZOFO",
+      "option": "",
+      "problem": "싱크대 아래 안쪽 절반, 손이 안 닿죠?",
+      "solution": "배수관을 피해 아래 칸이 앞으로 빠져나오는 2단 선반이에요.",
+      "tip": [
+        "배수관을 피해 폭을 재고, 50~90cm 안에서 양쪽에 5cm씩 여유를 두세요.",
+        "높이는 2단계로만 조절돼요. 아래 칸에 가장 큰 냄비가 들어가는지 먼저 확인하세요."
+      ],
+      "badges": [
+        "폭 50~90cm"
+      ],
+      "space": "주방",
+      "price": 16850,
+      "image": "images/05.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-05",
+      "date": "2026-12-05"
+    },
+    {
+      "no": 6,
+      "title": "옷장 분층 선반",
+      "brand": "플랜와이",
+      "option": "",
+      "problem": "옷장 위쪽 절반, 아직도 비워두세요?",
+      "solution": "옷장 칸에 한 층을 더 만들어 주는 메쉬 선반이에요.",
+      "tip": [
+        "옷장 안쪽 폭을 재고, 최대로 늘린 길이에서 1~2cm 여유를 두면 문에 안 걸려요.",
+        "한 칸에 하나만 넣어 높이를 확인한 뒤 추가로 주문하는 게 안전해요."
+      ],
+      "badges": [
+        "메쉬"
+      ],
+      "space": "옷장",
+      "price": 18410,
+      "image": "images/06.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jpzONIcN0C",
+      "channel": "sasohan-06",
+      "date": "2026-12-06"
+    },
+    {
+      "no": 7,
+      "title": "냉장고 옆 틈새 수납 랙",
+      "brand": "하우스레시피",
+      "option": "이동식 트롤리 4단 화이트",
+      "problem": "냉장고 옆 15cm 틈, 그냥 버리고 계셨어요?",
+      "solution": "틈에 4단 슬림 랙을 세워 두고, 바구니째 꺼내 써요.",
+      "tip": [
+        "주문 전에 틈 폭과 냉장고 문이 열리는 방향을 재고 제품 폭과 비교해 보세요.",
+        "무거운 유리병보다 상온 간식·키친타월·음료 위주로 채우세요."
+      ],
+      "badges": [
+        "4단"
+      ],
+      "space": "주방",
+      "price": 13200,
+      "image": "images/07.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jpzPL63sc0",
+      "channel": "sasohan-07",
+      "date": "2026-12-07"
+    },
+    {
+      "no": 8,
+      "title": "무타공 헤어드라이어 거치대",
+      "brand": "비쉴드",
+      "option": "",
+      "problem": "드라이기 둘 곳이 없어 세면대 위에 엎어두죠?",
+      "solution": "타일에 붙이는 무타공 거치대에 걸고, 각도를 돌려 두 손 자유롭게 말려요.",
+      "tip": [
+        "벽지 말고 타일·유리·화장대처럼 매끈한 면에만 붙여요.",
+        "붙인 뒤 24시간은 그대로 두고 다음 날부터 쓰세요."
+      ],
+      "badges": [
+        "무타공",
+        "내하중 약 1kg"
+      ],
+      "space": "욕실",
+      "price": 14500,
+      "image": "images/08.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jpzQBqdhMO",
+      "channel": "sasohan-08",
+      "date": "2026-12-09"
+    },
+    {
+      "no": 9,
+      "title": "싱크대 뒤 틈새 물빠짐 거치대",
+      "brand": "투데이리빙",
+      "option": "2종 세트",
+      "problem": "수전 뒤 좁은 자리, 그냥 비워두고 계셨어요?",
+      "solution": "개수대 위에 걸쳐 두는 미니 건조대에 접시는 세우고, 수세미·세제는 옆 칸에 둬요.",
+      "tip": [
+        "실리콘 고무를 끼워 걸치면 밀리지 않는다는 후기가 있어요.",
+        "길이 조절이 넉넉해서 싱크대 폭에 맞춰 쓸 수 있어요."
+      ],
+      "badges": [
+        "본체 약 29cm",
+        "길이 조절"
+      ],
+      "space": "주방",
+      "price": 16800,
+      "image": "images/09.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jkZbQWyZAO",
+      "channel": "sasohan-09",
+      "date": "2026-12-08",
+      "alternatives": [
+        {
+          "label": "다다리빙 걸이형 주방 선반 2단 세트",
+          "link": "https://link.coupang.com/a/jkZaIcXCF2"
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "title": "전자레인지 위 2단 선반",
+      "brand": "오브민",
+      "option": "블랙 40~60×36.5×46cm",
+      "problem": "전자레인지 위, 그냥 비워두고 계셨죠?",
+      "solution": "2단 선반을 얹으면 밥솥·전기포트가 조리대에서 사라지고, 옆 후크 6개에 주걱·국자도 걸어요.",
+      "tip": [
+        "나사를 처음부터 꽉 조이면 어긋나요. 폭과 높이를 먼저 맞추고 마지막에 조이세요.",
+        "앞쪽 기둥이 없어서 위에는 밥솥·주전자처럼 가벼운 조리기기 위주로 두는 게 좋아요."
+      ],
+      "badges": [
+        "상품평 4,722",
+        "폭 40~60cm"
+      ],
+      "space": "주방",
+      "price": 10670,
+      "image": "images/10.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jmL9nq5TK8",
+      "channel": "sasohan-10",
+      "date": "2026-12-10",
+      "alternatives": [
+        {
+          "label": "루바인 길이조절 전자레인지 선반 블랙",
+          "link": "https://link.coupang.com/a/jmMcetoGxU"
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "title": "창문 틈 풍지판",
+      "brand": "",
+      "option": "",
+      "problem": "창문 꼭 닫았는데 창가만 서늘하죠?",
+      "solution": "겹치는 창문 위아래 틈에 카드만 한 풍지판을 붙여 외풍을 막아요.",
+      "tip": [
+        "붙이기 전에 레일 먼지·물기부터 닦아요.",
+        "창마다 틈이 달라요. 부직포 부분을 가위로 맞춰 쓰세요."
+      ],
+      "badges": [
+        "후기 800개"
+      ],
+      "space": "창문",
+      "price": null,
+      "image": "images/11.jpg",
+      "type": "coupang",
+      "format": "cardnews",
+      "link": "TODO",
+      "channel": "sasohan-11",
+      "date": ""
+    },
+    {
+      "no": 12,
+      "title": "스위치 커버",
+      "brand": "",
+      "option": "",
+      "problem": "매일 누르는 스위치, 어느새 누렇게 변했죠?",
+      "solution": "전기 작업 없이 기존 스위치 위에 씌우는 커버예요.",
+      "tip": [],
+      "badges": [],
+      "space": "현관",
+      "price": null,
+      "image": "images/12.jpg",
+      "type": "coupang",
+      "format": "cardnews",
+      "link": "TODO",
+      "channel": "sasohan-12",
+      "date": "",
+      "imageNote": "카드 속 사진은 연출 이미지예요.",
+      "sizeGuide": {
+        "title": "사기 전에 재보세요",
+        "rows": [
+          [
+            "스위치판 가로",
+            "8.2cm 이하"
+          ],
+          [
+            "스위치판 세로",
+            "12~12.7cm"
+          ],
+          [
+            "벽에서 튀어나온 두께",
+            "0.4~0.9cm"
+          ]
+        ]
+      }
+    }
+  ]
+}
