@@ -165,7 +165,6 @@
     return (
       '<div class="foot-price">' +
         (hasPrice(p) ? '<p class="price">' + won(p.price) + "</p>" : "") +
-        (hasLink(p) ? '<p class="source-note">' + sourceNote(p) + "</p>" : "") +
       "</div>" +
       buyHtml(p, "detail")
     );

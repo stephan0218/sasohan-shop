@@ -57,7 +57,6 @@
   --btn-h-lg: 56px;     /* 하단 구매 바 버튼 (TDS xlarge) */
   --field-h: 48px;      /* 검색창 */
   --nav-h: 48px;
-  --notice-h: 56px;     /* 고지 바: 좁은 화면 두 줄 */
   --gutter: var(--sp-3);
   --content-w: 1024px;
   --content-w-wide: 1240px;
@@ -67,7 +66,7 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @media (min-width: 760px) {
-  :root { --notice-h: 40px; --gutter: var(--sp-4); }
+  :root { --gutter: var(--sp-4); }
 }
 
 * { box-sizing: border-box; }
@@ -84,7 +83,6 @@ body {
   line-height: var(--lh-body);
   letter-spacing: var(--ls-body);
   overflow-x: hidden;
-  padding-bottom: calc(var(--notice-h) + env(safe-area-inset-bottom));
   word-break: keep-all;
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
@@ -574,7 +572,7 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-3);
-  padding: var(--sp-2) var(--gutter) calc(var(--sp-2) + var(--notice-h) + env(safe-area-inset-bottom));
+  padding: var(--sp-2) var(--gutter) calc(var(--sp-2) + env(safe-area-inset-bottom));
   border-top: 1px solid var(--c-line);
   background: var(--c-glass-surface);
   -webkit-backdrop-filter: blur(20px);
@@ -588,7 +586,6 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   line-height: var(--lh-title);
   font-variant-numeric: tabular-nums;
 }
-.source-note { margin: 0; font-size: var(--fs-xs); color: var(--c-muted); }
 .sheet-foot .buy-btn {
   flex: 0 0 auto;
   min-height: var(--btn-h-lg);
@@ -597,23 +594,14 @@ html.is-locked, html.is-locked body { overflow: hidden; }
   font-size: var(--fs-m);
 }
 
-/* ---------- 파트너스 고지 (항상 보이게) ---------- */
+/* ---------- 파트너스 고지: 페이지 맨 아래 작은 회색 글씨 (약관상 지우면 안 돼요) ---------- */
 .notice {
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  z-index: 40; /* 상세 시트 위에서도 보이게 */
-  min-height: calc(var(--notice-h) + env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  background: var(--c-glass);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  border-top: 1px solid var(--c-line);
-  padding: var(--sp-2) var(--gutter) calc(var(--sp-2) + env(safe-area-inset-bottom));
+  max-width: var(--content-w-wide);
+  margin: 0 auto;
+  padding: 0 var(--gutter) calc(var(--sp-5) + env(safe-area-inset-bottom));
 }
 .notice p {
-  max-width: var(--sheet-w);
-  margin: 0 auto;
+  margin: 0;
   font-size: var(--fs-xs);
   line-height: var(--lh-body);
   color: var(--c-muted);
