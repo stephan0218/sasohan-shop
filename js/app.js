@@ -221,13 +221,18 @@
 
   function renderList() {
     var seen = {};
-    var html = sectionHtml({ id: "latest", name: "방금 올라온 편", desc: "릴스에서 방금 본 그 상품, 여기 있어요." }, latestProducts(), seen, "is-latest");
+    var latest = latestProducts();
+    var html = sectionHtml({ id: "latest", name: "방금 올라온 편", desc: "릴스에서 방금 본 그 상품, 여기 있어요." }, latest, seen, "is-latest");
+    // 방금 올라온 편에 나온 상품은 아래 섹션에서 빼요(첫 화면에 같은 상품이 두 번 나오지 않게). 비는 섹션은 숨겨요
+    var shown = {};
+    latest.forEach(function (p) { shown[p.no] = true; });
+    function notShown(p) { return !shown[p.no]; }
     html += sections.map(function (s) {
-      var items = sectionProducts(s);
+      var items = sectionProducts(s).filter(notShown);
       return items.length ? sectionHtml(s, items, seen) : "";
     }).join("");
     // 어느 섹션에도 안 묶인 상품은 맨 뒤 "그 밖의 해결템"으로
-    var rest = products.filter(function (p) { return !sectionsOf(p.no).length; });
+    var rest = products.filter(function (p) { return !sectionsOf(p.no).length; }).filter(notShown);
     if (rest.length) html += sectionHtml({ id: "etc", name: "그 밖의 해결템", desc: "" }, rest, seen);
     listEl.innerHTML = products.length ? html : '<p class="empty">해결템을 준비 중이에요.</p>';
     if (openNo != null) markTile(openNo);
