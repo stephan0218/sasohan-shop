@@ -1,0 +1,113 @@
+# sasohan-shop
+
+SASOHAN(@sasohan.fix) 사소한 문제 해결템 큐레이션 페이지. 인스타 바이오에 거는 자체 링크 페이지이자, 나중에 큐레이션 몰·PB로 키울 씨앗이에요.
+
+빌드 도구 없는 정적 사이트예요(HTML/CSS/vanilla JS). 상품 정보는 `data/products.json` 하나만 고치면 돼요.
+
+```
+index.html          화면
+css/style.css       디자인
+js/config.js        설정 (분석 도구 켜기)
+js/track.js         클릭 기록 track(name, props)
+js/app.js           목록·번호 검색·공간 필터
+data/products.json  상품 데이터 (카드 하나 = 릴스 한 편)
+images/             우리가 찍은/만든 썸네일 (쿠팡 이미지 긁어 오지 않기)
+```
+
+## 로컬에서 보기
+
+`data/products.json`을 `fetch`로 읽어서, 파일을 더블클릭(`file://`)하면 목록이 안 떠요. 폴더에서 간단한 서버를 띄우세요.
+
+```sh
+python3 -m http.server 8000
+# http://localhost:8000        전체
+# http://localhost:8000/#7     7편 상세가 바로 열림
+# http://localhost:8000/?no=7  위와 같음
+```
+
+## 새 편 추가하기
+
+`data/products.json` 배열에 한 줄을 더해요. 순서는 상관없고 화면에서는 `no`가 큰 것(최신)이 위에 와요.
+
+```json
+{
+  "no": 13,
+  "title": "상품 이름",
+  "brand": "브랜드(없으면 빈칸)",
+  "option": "구성(예: 6개, 2종 세트)",
+  "problem": "불편 한 줄, 질문형으로?",
+  "solution": "해결 한 줄.",
+  "tip": ["후기에서 건진 팁 1", "팁 2"],
+  "badges": ["무타공", "리뷰 1,234"],
+  "space": "주방",
+  "price": 12900,
+  "image": "images/13.jpg",
+  "type": "coupang",
+  "format": "reels",
+  "link": "https://link.coupang.com/a/xxxx",
+  "channel": "sasohan-13",
+  "date": "2026-12-10"
+}
+```
+
+| 필드 | 설명 |
+|---|---|
+| `no` | 릴스 편 번호. 1부터. 릴스·썸네일에 쓴 번호와 같아야 번호 검색이 맞아요 |
+| `problem` | 카드 굵은 글씨. 해결책이 아니라 불편을 찌르는 질문 |
+| `badges` | 카드 위 작은 알약 배지. 최대 2개만 보여요. 확인한 사실만(리뷰 수, 무타공, 치수 등). **가격대 배지(`1만 원대` 등)는 `price`에서 자동으로 붙어요** |
+| `space` | 공간 탭. 이미지 위 영문 라벨(KITCHEN, BATHROOM…)은 `js/app.js`의 `SPACE_EN`에서 바꿔요. 새 공간을 쓰면 탭이 자동으로 생기고 영문 라벨은 그대로 대문자로 나와요 |
+| `price` | 숫자로(콤마 없이). 화면에서 `12,900원`으로 보여요. 가격이 없으면 `null` — 가격 자리가 숨겨져요 |
+| `image` | `images/NN.jpg` 경로(두 자리 번호). 비워 두면 `SASOHAN` · `NO. 07` 플레이스홀더가 떠요. 파일이 없거나 깨져도 플레이스홀더로 바뀌어요 |
+| `focus` | (선택) 목록 4:5 칸에서 썸네일을 어디 기준으로 자를지. 기본 `"50% 35%"`(흰 원형 링이 보이게 위쪽 35%). 링이 잘리면 `"50% 20%"`처럼 바꿔요 |
+| `tip` | 후기에서 건진 팁. 문자열 하나 또는 배열(1~2개 권장). 상세의 '후기에서 건진 팁' 상자에 목록으로 나와요 |
+| `format` | `reels` / `cardnews`. 카드뉴스는 라벨에 `NO. 11 · 창문 · 카드뉴스`처럼 붙어요 |
+| `sizeGuide` | (선택) 상세의 "사기 전에 재보세요" 치수 표. `{ "title": "사기 전에 재보세요", "rows": [["스위치판 가로", "8.2cm 이하"], ...] }` |
+| `imageNote` | (선택) 상세 아래 작은 안내(예: "카드 속 사진은 연출 이미지예요.") |
+| `type` | `coupang` / `groupbuy`(공구) / `pb`(자체 상품). 버튼은 `구매하기`(coupang·pb) / `공동구매`(groupbuy), 버튼 아래 출처 표기는 `쿠팡 판매 상품` / `공동구매 페이지로 이동` / `SASOHAN 자체 상품`으로 바뀌어요 |
+| `link` | 구매 링크. `"TODO"`이거나 비어 있으면 버튼이 `준비 중`으로 꺼지고 출처 표기도 숨겨요 |
+| `alternatives` | (선택) 다른 선택지 `[{ "label": "상품 이름", "link": "https://..." }]`. 상세 시트에만 "다른 선택지 보기 ›" 글자 링크로 보이고, 그리드 구매하기는 대표 `link`만 써요 |
+| `channel` | 쿠팡 파트너스 채널 ID(예 `sasohan-10`). 클릭 기록에 같이 남아요 |
+
+### 쿠팡 파트너스 링크·채널 ID 넣기
+
+1. 쿠팡 파트너스 → 링크 생성에서 상품을 찾고, **채널 ID**에 `sasohan-NN`(편 번호)을 넣어 단축 링크를 만들어요. 그러면 파트너스 리포트에서 편별 실적이 갈려요.
+2. 만든 `https://link.coupang.com/a/...` 링크를 그 편의 `link`에, 같은 채널 ID를 `channel`에 넣어요.
+3. 나중에 공구·PB로 바꾸면 `type`과 `link`만 바꿔요. 카드·번호는 그대로예요.
+
+### 썸네일 넣기
+
+- `images/01.jpg`처럼 **두 자리 번호**로 저장하고 `image`에 `"images/01.jpg"`를 적어요.
+- 지금은 인스타에 올린 릴스 커버(360×640)와 카드뉴스 첫 장(480×640)을 그대로 써요. 목록에서는 4:5로 잘리고(`focus`로 조절), 상세에서는 원래 비율로 보여요. 용량은 150KB 이하로(인스타 앱 안 브라우저에서 빨리 뜨게).
+- 릴스 커버나 우리가 찍은 실물 사진을 써요. 쿠팡 상품 이미지는 긁어 오지 않아요.
+
+## 클릭 기록 (분석)
+
+구매 버튼 클릭(`buy_click`, `source`=grid·detail, `variant`=main·alt-1…), 상세 열기(`detail_open`, `source`=tile·search·deeplink·hash), 번호 검색(`search`), 공간 필터(`filter`)를 모두 `track(name, props)` 한 함수로 모아요. 기본은 아무 데도 보내지 않고 브라우저 콘솔에만 찍어요. 어떤 문제·공간 카드가 많이 눌리는지가 나중 PB 기획 데이터예요.
+
+`js/config.js`에서 한 줄로 켜요.
+
+- **GoatCounter (추천, 무료)**: goatcounter.com에서 사이트 코드를 만들고 `analytics: { provider: "goatcounter", goatcounter: "코드" }`. 이벤트가 `buy_click/no=7/space=주방/source=grid/variant=main/type=coupang/channel=sasohan-07`처럼 경로로 쌓여서 대시보드에서 편·공간별로 바로 볼 수 있어요.
+- **Cloudflare Web Analytics (무료)**: `analytics: { provider: "cloudflare", cloudflareToken: "토큰" }`. 방문 수만 집계돼요(버튼별 이벤트는 받지 않아요). Cloudflare Pages에 올렸다면 대시보드에서 Web Analytics를 켜는 것만으로도 같아요.
+
+## 배포
+
+레포가 비공개라 무료 GitHub Pages는 못 써요. 아래 둘 중 하나에 그대로 올려요. **빌드 명령 없음, 출력 폴더는 레포 루트(`/`)**.
+
+### Cloudflare Pages
+
+1. Cloudflare 대시보드 → Workers & Pages → Create → Pages → **Connect to Git** → GitHub 개인 계정 연결 → `sasohan-shop` 선택.
+2. Framework preset: `None`, Build command: **비움**, Build output directory: **`/`** (또는 `.`).
+3. Save and Deploy. `main`에 push할 때마다 자동 배포되고, PR 브랜치는 미리보기 주소가 생겨요.
+4. (선택) Custom domains에서 도메인 연결.
+
+### Vercel
+
+1. vercel.com → Add New → Project → GitHub 개인 계정에서 `sasohan-shop` Import.
+2. Framework Preset: **Other**, Build Command: **비움**(Override 켜고 빈칸), Output Directory: **`.`**(루트), Install Command: 비움.
+3. Deploy. 이후 `main` push마다 자동 배포돼요.
+
+배포 뒤 인스타 바이오 링크에 주소를 넣고, 릴스 캡션에는 `바이오 링크에서 N번`처럼 번호를 안내해요. 특정 편으로 바로 보내려면 `주소/#N`을 써요.
+
+## 고지
+
+쿠팡 파트너스 고지 문구는 화면 아래에 항상 고정돼 있고, 위에도 `광고 · 쿠팡 파트너스` 표기가 있어요. 지우지 마세요(파트너스 약관·공정위 추천·보증 심사지침).

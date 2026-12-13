@@ -1,0 +1,558 @@
+/*
+ * SASOHAN — 연회색 페이지 위 흰 타일, 가운데 정렬, 흑백 알약 버튼.
+ * (대형 전자제품 스토어의 타일 패턴만 참고. 로고·상표·전용 폰트는 쓰지 않아요.)
+ * 위계는 크기·굵기·회색 단계로만. 세리프 워드마크는 상단 로고에만.
+ */
+:root {
+  --page: #f5f5f7;
+  --tile: #ffffff;
+  --ink: #1d1d1f;
+  --body: #1d1d1f;
+  --muted: #6e6e73;        /* 흰 바탕 5.1:1, 연회색 바탕 4.7:1 */
+  --line: #d2d2d7;
+  --soft: #f5f5f7;
+  --disabled-bg: #e8e8ed;
+  --disabled-ink: #5e5e63; /* #e8e8ed 위 5.0:1 */
+  --placeholder: #ececf0;
+  --serif: "Cormorant Garamond", "Noto Serif KR", Georgia, "Times New Roman", serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --gutter: 16px;
+  --nav-h: 48px;
+  --notice-h: 40px;
+  --radius: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--body);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.01em;
+  overflow-x: hidden;
+  padding-bottom: calc(var(--notice-h) + env(safe-area-inset-bottom));
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- 얇은 반투명 헤더 (스크롤해도 고정) ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--nav-h);
+  background: rgba(245, 245, 247, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.nav-inner {
+  position: relative;
+  max-width: 1024px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ad-label {
+  position: absolute;
+  right: var(--gutter);
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* ---------- hero: 큰 제목 + 번호 검색 + 공간 칩 ---------- */
+.hero {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 48px 0 8px;
+  text-align: center;
+}
+.hero-title {
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.search {
+  position: relative;
+  max-width: 420px;
+  margin: 28px auto 0;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+}
+.search-prefix {
+  position: absolute;
+  left: calc(var(--gutter) + 20px);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  pointer-events: none;
+}
+.search input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--tile);
+  padding: 0 48px 0 54px;
+  font: inherit;
+  font-size: 16px; /* iOS 확대 방지 */
+  letter-spacing: 0;
+  color: var(--ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus { border-color: var(--ink); }
+.search-clear {
+  position: absolute;
+  right: calc(var(--gutter) + 4px);
+  width: 44px; height: 44px;
+  border: 0; background: none;
+  font-size: 20px; color: var(--muted);
+  cursor: pointer;
+}
+.search-msg {
+  margin: 10px auto 0;
+  padding: 0 var(--gutter);
+  font-size: 14px;
+  color: var(--ink);
+}
+.search-msg:empty { display: none; }
+
+/* 가운데 정렬 가로 스크롤 알약 칩 (넘치면 처음부터 밀어서 봐요) */
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 4px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip:first-child { margin-left: auto; }
+.chip:last-child { margin-right: auto; }
+.chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--tile);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip .count { margin-left: 4px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip[aria-pressed="true"] .count { color: rgba(255, 255, 255, 0.72); }
+
+/* ---------- 타일 그리드 ---------- */
+.list {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 40px 12px 64px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 760px) {
+  .list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 56px 22px 96px; }
+  .hero { padding-top: 72px; }
+  .hero-title { font-size: 48px; }
+}
+@media (min-width: 1100px) {
+  .list { max-width: 1240px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.loading, .empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 48px 0;
+  margin: 0;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 12px 12px 18px;
+  background: var(--tile);
+  border-radius: var(--radius);
+  text-align: center;
+  transition: box-shadow 0.3s;
+}
+.tile.is-target { box-shadow: 0 0 0 2px var(--ink); }
+.tile-image {
+  display: block;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+.tile-label {
+  margin: 14px 0 0;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.tile-title {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(17px * 1.24 * 2);
+}
+.tile-desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--body);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(14px * 1.43 * 2);
+}
+.tile-price {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.won { margin-left: 1px; }
+
+/* CTA 두 개: 채운 알약 "구매하기" + 텍스트 링크 "자세히 보기 ›". 좁으면 위아래로 */
+.tile-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 16px;
+  width: 100%;
+}
+.buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 88px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.buy-btn:hover { background: #000; }
+.buy-btn:active { opacity: 0.85; }
+.buy-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.buy-btn[aria-disabled="true"] {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  pointer-events: none;
+}
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.more-link:hover { text-decoration: underline; }
+.more-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.source-note {
+  margin: 6px 0 0;
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* ---------- media (타일·상세 공통) ---------- */
+.tile-media, .detail-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--placeholder);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tile-media img, .detail-media img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.placeholder {
+  position: absolute; inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--disabled-ink);
+}
+.placeholder-mark {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  color: var(--ink);
+}
+.placeholder-no { font-size: 11px; letter-spacing: 0.16em; }
+.has-image .placeholder { display: none; }
+
+/* ---------- 상세 시트 ---------- */
+html.is-locked, html.is-locked body { overflow: hidden; }
+.detail {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.25s;
+}
+.detail[hidden] { display: none; }
+.detail.is-open { background: rgba(0, 0, 0, 0.4); }
+.sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--tile);
+  border-radius: 24px 24px 0 0;
+  transform: translateY(24px);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+  overflow: hidden;
+}
+.sheet:focus { outline: none; }
+.detail.is-open .sheet { transform: none; opacity: 1; }
+.sheet-bar {
+  position: relative;
+  flex: 0 0 auto;
+  height: 44px;
+}
+.sheet-handle {
+  position: absolute;
+  top: 8px; left: 50%;
+  width: 36px; height: 5px;
+  margin-left: -18px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.sheet-close {
+  position: absolute;
+  top: 6px; right: 10px;
+  width: 36px; height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  font-size: 20px; line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+}
+.sheet-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sheet-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 4px var(--gutter) 32px;
+  text-align: center;
+}
+.detail-media { border-radius: 16px; }
+.detail-media.has-image {
+  aspect-ratio: auto;
+  display: flex;
+  justify-content: center;
+  background: var(--soft);
+}
+.detail-media.has-image img {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 50vh;
+  object-fit: contain;
+}
+.detail-text { max-width: 480px; margin: 0 auto; padding-top: 24px; }
+.detail-label { margin: 0; font-size: 13px; letter-spacing: 0; color: var(--muted); }
+.detail-title {
+  margin: 6px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.problem {
+  margin: 14px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.solution { margin: 8px 0 0; font-size: 17px; color: var(--body); }
+
+/* 신뢰 배지: 얇은 외곽선 알약 */
+.trust {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.trust li {
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+.section-title { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.tip, .size-guide {
+  margin: 24px 0 0;
+  padding: 18px 18px 16px;
+  background: var(--soft);
+  border-radius: 16px;
+  text-align: left;
+}
+.tip ul { margin: 0; padding: 0; list-style: none; }
+.tip li { position: relative; padding-left: 12px; font-size: 15px; color: var(--body); }
+.tip li + li { margin-top: 8px; }
+.tip li::before { content: "·"; position: absolute; left: 2px; }
+.size-guide table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.size-guide th, .size-guide td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.size-guide tr:last-child th, .size-guide tr:last-child td { border-bottom: 0; }
+.size-guide th { font-weight: 400; color: var(--body); }
+.size-guide td { text-align: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.product-name { margin: 24px 0 0; font-size: 13px; color: var(--muted); }
+.image-note { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+/* 다른 선택지: 작은 글자 링크 */
+.alt-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.alt-link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 6px;
+  min-height: 36px;
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.alt-kicker { color: var(--muted); }
+.alt-link:hover { text-decoration: underline; }
+.alt-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+
+/* 하단 고정 바: 가격(+출처) | 구매하기 알약 */
+.sheet-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px calc(12px + var(--notice-h) + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.foot-price { text-align: left; min-width: 0; }
+.foot-price .price {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.foot-price .source-note { margin: 2px 0 0; }
+.sheet-foot .buy-btn { min-height: 44px; min-width: 132px; font-size: 16px; padding: 0 24px; }
+
+/* ---------- 고지 (항상 보이게) ---------- */
+.notice {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 40; /* 상세 시트 위에서도 고지가 보이게 */
+  background: rgba(245, 245, 247, 0.92);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 7px var(--gutter) calc(7px + env(safe-area-inset-bottom));
+}
+.notice p {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail, .sheet, .tile { transition: none; }
+}
