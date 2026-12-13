@@ -75,15 +75,13 @@
     return p.tip ? [p.tip] : [];
   }
 
-  function mediaHtml(p, cls) {
+  function mediaHtml(p, cls, badge) {
     // 썸네일이 9:16·3:4라 목록 4:5에서 잘려요. 흰 원형 링(문제 부위)이 보이게 위쪽 35% 기준으로 맞춰요
     var focus = p.focus || "50% 35%";
     return (
       '<div class="' + cls + (p.image ? " has-image" : " is-empty") + '">' +
-        '<div class="placeholder" aria-hidden="true">' +
-          '<span class="placeholder-mark">SASOHAN</span>' +
-          '<span class="placeholder-no">NO. ' + pad2(p.no) + "</span>" +
-        "</div>" +
+        '<div class="placeholder" aria-hidden="true"><span class="placeholder-mark">SASOHAN</span></div>' +
+        (badge ? '<span class="no-badge">NO. ' + pad2(p.no) + "</span>" : "") +
         (p.image
           ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" style="object-position:' + esc(focus) + '" onerror="this.parentNode.classList.remove(\'has-image\');this.parentNode.classList.add(\'is-empty\');this.remove()">'
           : "") +
@@ -103,22 +101,17 @@
       : '<span class="buy-btn" aria-disabled="true">' + ctaLabel(p) + "</span>";
   }
 
-  // 목록 타일: 이미지 → 라벨 → 제목 → 한 줄 설명 → 가격 → [구매하기] [자세히 보기 ›] → 출처
+  // 목록 카드: 사진(번호 배지) → 상품명(2줄 고정) → 가격 → [구매하기]
+  // 카드 어디를 눌러도 상세가 열려요(상품명 링크를 카드 전체로 늘림). 구매하기만 바로 쿠팡으로
   function tileHtml(p, withId) {
     return (
       '<article class="tile"' + (withId === false ? "" : ' id="no-' + p.no + '"') + ' data-no="' + p.no + '">' +
-        '<a class="tile-link tile-image" href="#' + p.no + '" data-no="' + p.no + '" tabindex="-1" aria-hidden="true">' +
-          mediaHtml(p, "tile-media") +
-        "</a>" +
-        '<p class="tile-label">' + esc(labelText(p)) + "</p>" +
-        '<h3 class="tile-title">' + esc(p.title) + "</h3>" +
-        '<p class="tile-desc">' + esc(p.problem) + "</p>" +
-        '<p class="tile-price">' + (hasPrice(p) ? won(p.price) : "&nbsp;") + "</p>" +
-        '<div class="tile-actions">' +
+        mediaHtml(p, "tile-media", true) +
+        '<div class="tile-body">' +
+          '<h3 class="tile-title"><a class="tile-link" href="#' + p.no + '" data-no="' + p.no + '">' + esc(p.title) + "</a></h3>" +
+          '<p class="tile-price' + (hasPrice(p) ? "" : " is-empty") + '">' + (hasPrice(p) ? won(p.price) : "&nbsp;") + "</p>" +
           buyHtml(p, "grid") +
-          '<a class="tile-link more-link" href="#' + p.no + '" data-no="' + p.no + '">자세히 보기<span aria-hidden="true">&nbsp;›</span></a>' +
         "</div>" +
-        (hasLink(p) ? '<p class="source-note">' + sourceNote(p) + "</p>" : '<p class="source-note">&nbsp;</p>') +
       "</article>"
     );
   }
