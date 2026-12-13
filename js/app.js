@@ -76,14 +76,13 @@
   }
 
   function mediaHtml(p, cls, badge) {
-    // 썸네일이 9:16·3:4라 목록 4:5에서 잘려요. 흰 원형 링(문제 부위)이 보이게 위쪽 35% 기준으로 맞춰요
-    var focus = p.focus || "50% 35%";
+    // 사진 칸은 원본(릴스 커버 9:16)과 같은 비율. 3:4 카드뉴스도 contain이라 잘리지 않아요
     return (
       '<div class="' + cls + (p.image ? " has-image" : " is-empty") + '">' +
         '<div class="placeholder" aria-hidden="true"><span class="placeholder-mark">SASOHAN</span></div>' +
         (badge ? '<span class="no-badge">NO. ' + pad2(p.no) + "</span>" : "") +
         (p.image
-          ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" style="object-position:' + esc(focus) + '" onerror="this.parentNode.classList.remove(\'has-image\');this.parentNode.classList.add(\'is-empty\');this.remove()">'
+          ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove(\'has-image\');this.parentNode.classList.add(\'is-empty\');this.remove()">'
           : "") +
       "</div>"
     );
@@ -195,7 +194,7 @@
   // 한 상품이 여러 섹션에 나와도 id="no-N"은 처음 나온 타일에만 붙여요
   function sectionHtml(s, items, seen, cls) {
     return (
-      '<section class="sit' + (cls ? " " + cls : "") + '" aria-labelledby="sec-' + esc(s.id) + '">' +
+      '<section class="sit' + (cls ? " " + cls : "") + '" id="sec-wrap-' + esc(s.id) + '" data-sec="' + esc(s.id) + '" aria-labelledby="sec-' + esc(s.id) + '">' +
         '<div class="sit-head">' +
           '<h2 class="sit-title" id="sec-' + esc(s.id) + '">' + esc(s.name) + "</h2>" +
           (s.desc ? '<p class="sit-desc">' + esc(s.desc) + "</p>" : "") +
@@ -211,22 +210,90 @@
     );
   }
 
+  // ---------- 섹션 이동 탭 ----------
+  var tabsEl = document.getElementById("tabs");
+  var tabsRow = document.getElementById("tabs-row");
+  var tabObserver = null;
+  var tabLockUntil = 0;   // 탭을 눌러 부드럽게 스크롤하는 동안엔 관찰 결과로 선택을 바꾸지 않아요
+
+  function setActiveTab(id) {
+    var active = null;
+    tabsRow.querySelectorAll(".tab").forEach(function (b) {
+      var on = b.getAttribute("data-sec") === id;
+      if (on) { b.setAttribute("aria-current", "true"); active = b; } else b.removeAttribute("aria-current");
+    });
+    // 선택된 탭이 탭 줄 밖이면 가로로만 밀어서 보이게(페이지는 안 움직이게)
+    if (active) {
+      var l = active.offsetLeft - tabsRow.offsetLeft, r = l + active.offsetWidth;
+      if (l < tabsRow.scrollLeft + 16) tabsRow.scrollTo({ left: Math.max(0, l - 16), behavior: "smooth" });
+      else if (r > tabsRow.scrollLeft + tabsRow.clientWidth - 16) tabsRow.scrollTo({ left: r - tabsRow.clientWidth + 16, behavior: "smooth" });
+    }
+  }
+
+  // tabs: [{ id, label }] 화면에 그려진 섹션 순서대로
+  function renderTabs(tabs) {
+    if (tabObserver) tabObserver.disconnect();
+    if (!tabs.length) { tabsEl.hidden = true; return; }
+    tabsRow.innerHTML = tabs.map(function (t) {
+      return '<button type="button" class="tab" data-sec="' + esc(t.id) + '" aria-controls="sec-wrap-' + esc(t.id) + '">' + esc(t.label) + "</button>";
+    }).join("");
+    tabsEl.hidden = false;
+    setActiveTab(tabs[0].id);
+    if (!("IntersectionObserver" in window)) return;
+    var visible = {};
+    var navH = document.querySelector(".nav").offsetHeight + tabsEl.offsetHeight;
+    tabObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible[e.target.getAttribute("data-sec")] = e.isIntersecting; });
+      if (Date.now() < tabLockUntil) return;
+      // 헤더·탭 바로 아래 띠에 걸린 섹션 중 맨 위 것
+      for (var i = 0; i < tabs.length; i++) if (visible[tabs[i].id]) { setActiveTab(tabs[i].id); return; }
+    }, { rootMargin: "-" + (navH + 8) + "px 0px -55% 0px", threshold: 0 });
+    tabs.forEach(function (t) {
+      var sec = document.getElementById("sec-wrap-" + t.id);
+      if (sec) tabObserver.observe(sec);
+    });
+  }
+
+  tabsRow.addEventListener("click", function (e) {
+    var b = e.target.closest(".tab");
+    if (!b) return;
+    var id = b.getAttribute("data-sec");
+    var sec = document.getElementById("sec-wrap-" + id);
+    if (!sec) return;
+    track("tab_click", { id: id });
+    setActiveTab(id);
+    tabLockUntil = Date.now() + 900;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sec.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+
   function renderList() {
     var seen = {};
+    var tabs = [];
     var latest = latestProducts();
-    var html = sectionHtml({ id: "latest", name: "방금 올라온 편", desc: "릴스에서 방금 본 그 상품, 여기 있어요." }, latest, seen, "is-latest");
+    var html = "";
+    if (latest.length) {
+      html += sectionHtml({ id: "latest", name: "방금 올라온 편", desc: "릴스에서 방금 본 그 상품, 여기 있어요." }, latest, seen, "is-latest");
+      tabs.push({ id: "latest", label: "방금 올라온 편" });
+    }
     // 방금 올라온 편에 나온 상품은 아래 섹션에서 빼요(첫 화면에 같은 상품이 두 번 나오지 않게). 비는 섹션은 숨겨요
     var shown = {};
     latest.forEach(function (p) { shown[p.no] = true; });
     function notShown(p) { return !shown[p.no]; }
     html += sections.map(function (s) {
       var items = sectionProducts(s).filter(notShown);
-      return items.length ? sectionHtml(s, items, seen) : "";
+      if (!items.length) return "";   // 상품이 없는 섹션은 탭도 숨겨요
+      tabs.push({ id: s.id, label: s.tab || s.name });
+      return sectionHtml(s, items, seen);
     }).join("");
     // 어느 섹션에도 안 묶인 상품은 맨 뒤 "그 밖의 해결템"으로
     var rest = products.filter(function (p) { return !sectionsOf(p.no).length; }).filter(notShown);
-    if (rest.length) html += sectionHtml({ id: "etc", name: "그 밖의 해결템", desc: "" }, rest, seen);
+    if (rest.length) {
+      html += sectionHtml({ id: "etc", name: "그 밖의 해결템", desc: "" }, rest, seen);
+      tabs.push({ id: "etc", label: "그 밖의" });
+    }
     listEl.innerHTML = products.length ? html : '<p class="empty">해결템을 준비 중이에요.</p>';
+    renderTabs(products.length ? tabs : []);
     if (openNo != null) markTile(openNo);
   }
 
