@@ -59,17 +59,40 @@
     if (!list.length) return "";
     return '<ul class="trust">' + list.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>";
   }
+  // 릴스는 번호(no)로, 번호 없는 카드뉴스는 id(card-…)로 가리켜요
+  function keyOf(p) { return typeof p.no === "number" ? p.no : p.id; }
+  function isNumbered(p) { return typeof p.no === "number"; }
+  function findByKey(k) {
+    for (var i = 0; i < products.length; i++) if (keyOf(products[i]) === k) return products[i];
+    return null;
+  }
+  // 번호 검색·#번호는 릴스만
   function findByNo(no) {
-    for (var i = 0; i < products.length; i++) if (products[i].no === no) return products[i];
+    for (var i = 0; i < products.length; i++) if (isNumbered(products[i]) && products[i].no === no) return products[i];
     return null;
   }
   function parseNo(v) {
     var m = String(v || "").match(/\d+/);
     return m ? parseInt(m[0], 10) : null;
   }
+  // #12 → 12, #card-pungji → "card-pungji"
+  function parseKey(v) {
+    var s = String(v || "").replace(/^#/, "");
+    try { s = decodeURIComponent(s); } catch (e) {}
+    if (s && !/^\d+$/.test(s) && findByKey(s)) return s;
+    return parseNo(s);
+  }
+  function attrKey(el, name) {
+    var v = el.getAttribute(name || "data-key");
+    return /^\d+$/.test(v) ? parseInt(v, 10) : v;
+  }
+  function noLabel(p) { return isNumbered(p) ? "NO. " + pad2(p.no) : "카드뉴스"; }
 
   // ---------- render ----------
   function hasPrice(p) { return typeof p.price === "number" && p.price > 0; }
+  // 정확한 가격을 모르면 priceText("5천 원대")로
+  function hasPriceText(p) { return hasPrice(p) || !!p.priceText; }
+  function priceHtml(p) { return hasPrice(p) ? won(p.price) : esc(p.priceText || ""); }
   function tipsList(p) {
     if (Array.isArray(p.tip)) return p.tip.filter(Boolean);
     return p.tip ? [p.tip] : [];
@@ -81,7 +104,7 @@
     return (
       '<div class="' + cls + (p.image ? " has-image" : " is-empty") + '">' +
         '<div class="placeholder" aria-hidden="true"><span class="placeholder-mark">SASOHAN</span></div>' +
-        (badge ? '<span class="no-badge">NO. ' + pad2(p.no) + "</span>" : "") +
+        (badge ? '<span class="no-badge' + (isNumbered(p) ? "" : " is-card") + '">' + noLabel(p) + "</span>" : "") +
         (p.image
           ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async"' + pos + ' onerror="this.parentNode.classList.remove(\'has-image\');this.parentNode.classList.add(\'is-empty\');this.remove()">'
           : "") +
@@ -89,15 +112,15 @@
     );
   }
 
-  // NO. 07 · 주방 (· 카드뉴스)
+  // NO. 07 · 주방 / 카드뉴스 · 창문
   function labelText(p) {
-    return "NO. " + pad2(p.no) + " · " + p.space + (p.format === "cardnews" ? " · 카드뉴스" : "");
+    return noLabel(p) + " · " + p.space;
   }
 
   // 구매 알약 버튼: 그리드·상세 공통. 링크가 없으면 비활성 "준비 중"
   function buyHtml(p, source) {
     return hasLink(p)
-      ? '<a class="buy-btn" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-no="' + p.no + '" data-source="' + source + '" aria-label="' + esc(p.title) + " " + ctaLabel(p) + " (" + sourceNote(p) + ', 새 탭)">' + ctaLabel(p) + "</a>"
+      ? '<a class="buy-btn" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" data-key="' + keyOf(p) + '" data-source="' + source + '" aria-label="' + esc(p.title) + " " + ctaLabel(p) + " (" + sourceNote(p) + ', 새 탭)">' + ctaLabel(p) + "</a>"
       : '<span class="buy-btn" aria-disabled="true">' + ctaLabel(p) + "</span>";
   }
 
@@ -105,11 +128,11 @@
   // 카드 어디를 눌러도 상세가 열려요(상품명 링크를 카드 전체로 늘림). 구매하기만 바로 쿠팡으로
   function tileHtml(p, withId) {
     return (
-      '<article class="tile"' + (withId === false ? "" : ' id="no-' + p.no + '"') + ' data-no="' + p.no + '">' +
+      '<article class="tile"' + (withId === false ? "" : ' id="no-' + keyOf(p) + '"') + ' data-key="' + keyOf(p) + '">' +
         mediaHtml(p, "tile-media", true) +
         '<div class="tile-body">' +
-          '<h3 class="tile-title"><a class="tile-link" href="#' + p.no + '" data-no="' + p.no + '">' + esc(p.title) + "</a></h3>" +
-          '<p class="tile-price' + (hasPrice(p) ? "" : " is-empty") + '">' + (hasPrice(p) ? won(p.price) : "&nbsp;") + "</p>" +
+          '<h3 class="tile-title"><a class="tile-link" href="#' + keyOf(p) + '" data-key="' + keyOf(p) + '">' + esc(p.title) + "</a></h3>" +
+          '<p class="tile-price' + (hasPriceText(p) ? "" : " is-empty") + '">' + (hasPriceText(p) ? priceHtml(p) : "&nbsp;") + "</p>" +
           buyHtml(p, "grid") +
         "</div>" +
       "</article>"
@@ -141,7 +164,7 @@
     var alts = (p.alternatives || []).filter(function (a) { return a && /^https?:\/\//.test(a.link || ""); });
     if (!alts.length) return "";
     return '<ul class="alt-list">' + alts.map(function (a, i) {
-      return '<li><a class="alt-link" href="' + esc(a.link) + '" target="_blank" rel="sponsored nofollow noopener" data-no="' + p.no + '" data-source="detail" data-variant="alt-' + (i + 1) + '">' +
+      return '<li><a class="alt-link" href="' + esc(a.link) + '" target="_blank" rel="sponsored nofollow noopener" data-key="' + keyOf(p) + '" data-source="detail" data-variant="alt-' + (i + 1) + '">' +
         '<span class="alt-kicker">다른 선택지 보기</span> ' + esc(a.label) + '<span aria-hidden="true">&nbsp;›</span></a></li>';
     }).join("") + "</ul>";
   }
@@ -164,7 +187,7 @@
   function detailFootHtml(p) {
     return (
       '<div class="foot-price">' +
-        (hasPrice(p) ? '<p class="price">' + won(p.price) + "</p>" : "") +
+        (hasPriceText(p) ? '<p class="price">' + priceHtml(p) + "</p>" : "") +
       "</div>" +
       buyHtml(p, "detail")
     );
@@ -179,13 +202,11 @@
     return list.slice().sort(function (a, b) { return (hasLink(b) ? 1 : 0) - (hasLink(a) ? 1 : 0); });
   }
   function sectionProducts(s) {
-    return buyableFirst((s.products || []).map(findByNo).filter(Boolean));
+    return buyableFirst((s.products || []).map(findByKey).filter(Boolean));
   }
-  // 업로드 최신순(date, 없으면 번호 큰 순), 구매 가능 우선
+  // 업로드 최신순 = 번호 큰 순(번호를 릴스 업로드 순서로 매겨요). 구매 가능한 것부터 3개. 카드뉴스는 빼요
   function latestProducts() {
-    var byNew = products.slice().sort(function (a, b) {
-      return String(b.date || "").localeCompare(String(a.date || "")) || b.no - a.no;
-    });
+    var byNew = products.filter(isNumbered).sort(function (a, b) { return b.no - a.no; });
     return buyableFirst(byNew).slice(0, LATEST_COUNT);
   }
   function sectionsOf(no) {
@@ -202,8 +223,8 @@
         "</div>" +
         '<div class="sit-row is-scroll">' +
           items.map(function (p) {
-            var first = !seen[p.no];
-            seen[p.no] = true;
+            var first = !seen[keyOf(p)];
+            seen[keyOf(p)] = true;
             return tileHtml(p, first);
           }).join("") +
         "</div>" +
@@ -279,8 +300,8 @@
     }
     // 방금 올라온 편에 나온 상품은 아래 섹션에서 빼요(첫 화면에 같은 상품이 두 번 나오지 않게). 비는 섹션은 숨겨요
     var shown = {};
-    latest.forEach(function (p) { shown[p.no] = true; });
-    function notShown(p) { return !shown[p.no]; }
+    latest.forEach(function (p) { shown[keyOf(p)] = true; });
+    function notShown(p) { return !shown[keyOf(p)]; }
     html += sections.map(function (s) {
       var items = sectionProducts(s).filter(notShown);
       if (!items.length) return "";   // 상품이 없는 섹션은 탭도 숨겨요
@@ -288,7 +309,7 @@
       return sectionHtml(s, items, seen);
     }).join("");
     // 어느 섹션에도 안 묶인 상품은 맨 뒤 "그 밖의 해결템"으로
-    var rest = products.filter(function (p) { return !sectionsOf(p.no).length; }).filter(notShown);
+    var rest = products.filter(function (p) { return !sectionsOf(keyOf(p)).length; }).filter(notShown);
     if (rest.length) {
       html += sectionHtml({ id: "etc", name: "그 밖의 해결템", desc: "" }, rest, seen);
       tabs.push({ id: "etc", label: "그 밖의" });
@@ -301,14 +322,14 @@
   // 같이 많이 보는 것: 같은 섹션의 다른 상품(구매 가능 우선), 모자라면 다른 섹션에서 채워요
   function relatedProducts(p) {
     var picked = [], seen = {};
-    seen[p.no] = true;
+    seen[keyOf(p)] = true;
     function add(list) {
       list.forEach(function (q) {
-        if (picked.length < RELATED_COUNT && !seen[q.no]) { seen[q.no] = true; picked.push(q); }
+        if (picked.length < RELATED_COUNT && !seen[keyOf(q)]) { seen[keyOf(q)] = true; picked.push(q); }
       });
     }
     var own = [];
-    sectionsOf(p.no).forEach(function (s) { own = own.concat(sectionProducts(s)); });
+    sectionsOf(keyOf(p)).forEach(function (s) { own = own.concat(sectionProducts(s)); });
     add(buyableFirst(own));
     if (picked.length < RELATED_COUNT) {
       var others = [];
@@ -322,11 +343,11 @@
     if (!list.length) return "";
     return '<div class="related"><p class="section-title">같이 많이 보는 것</p><ul class="related-list">' +
       list.map(function (q) {
-        return '<li><a class="related-item" href="#' + q.no + '" data-from="' + p.no + '" data-to="' + q.no + '">' +
+        return '<li><a class="related-item" href="#' + keyOf(q) + '" data-from="' + keyOf(p) + '" data-to="' + keyOf(q) + '">' +
           mediaHtml(q, "related-media") +
-          '<span class="related-label">NO. ' + pad2(q.no) + "</span>" +
+          '<span class="related-label">' + noLabel(q) + "</span>" +
           '<span class="related-title">' + esc(q.title) + "</span>" +
-          '<span class="related-price">' + (hasPrice(q) ? won(q.price) : hasLink(q) ? "&nbsp;" : "준비 중") + "</span>" +
+          '<span class="related-price">' + (hasPriceText(q) ? priceHtml(q) : hasLink(q) ? "&nbsp;" : "준비 중") + "</span>" +
         "</a></li>";
       }).join("") + "</ul></div>";
   }
@@ -339,20 +360,20 @@
 
   function markTile(no) {
     listEl.querySelectorAll(".tile.is-target").forEach(function (t) { t.classList.remove("is-target"); });
-    var tiles = listEl.querySelectorAll('.tile[data-no="' + no + '"]');
+    var tiles = listEl.querySelectorAll('.tile[data-key="' + no + '"]');
     tiles.forEach(function (t) { t.classList.add("is-target"); });
     return tiles[0] || null;
   }
 
   function notFound(no) {
-    var max = products.reduce(function (m, p) { return Math.max(m, p.no); }, 0);
+    var max = products.filter(isNumbered).reduce(function (m, p) { return Math.max(m, p.no); }, 0);
     msgEl.textContent = no + "번은 아직 없어요. 1~" + max + "번까지 있어요.";
   }
 
-  // opts.source: tile | search | deeplink | hash | related, opts.push: history에 #N 쌓기
+  // no: 번호 또는 카드뉴스 id. opts.source: tile | search | deeplink | hash | related, opts.push: history에 #N 쌓기
   function openDetail(no, opts) {
     opts = opts || {};
-    var p = findByNo(no);
+    var p = findByKey(no);
     if (!p) { notFound(no); return false; }
     msgEl.textContent = "";
     var tile = markTile(no);
@@ -374,7 +395,7 @@
     document.documentElement.classList.add("is-locked");
     requestAnimationFrame(function () { detailEl.classList.add("is-open"); });
     detailEl.querySelector(".sheet").focus({ preventScroll: true });
-    track("detail_open", { no: p.no, space: p.space, source: opts.source || "hash" });
+    track("detail_open", { no: keyOf(p), space: p.space, source: opts.source || "hash" });
     return true;
   }
 
@@ -407,7 +428,7 @@
     var rel = e.target.closest("a.related-item");
     if (rel) {
       e.preventDefault();
-      var from = parseInt(rel.getAttribute("data-from"), 10), to = parseInt(rel.getAttribute("data-to"), 10);
+      var from = attrKey(rel, "data-from"), to = attrKey(rel, "data-to");
       track("related_click", { from: from, to: to });
       // 시트는 열린 채로 내용만 바꿔요. 주소는 #to로 바꾸고(쌓지 않음), 닫으면 처음처럼 돌아가요
       openDetail(to, { source: "related", replace: true });
@@ -430,7 +451,7 @@
 
   // 뒤로가기·앞으로가기·주소창 #N
   window.addEventListener("hashchange", function () {
-    var no = parseNo(location.hash);
+    var no = parseKey(location.hash);
     if (no == null) { hideDetail(); return; }
     if (no === openNo) return;
     var wasPush = openedByPush;
@@ -440,7 +461,7 @@
   // ---------- search ----------
   // 이 숫자로 시작하는 더 긴 번호가 없으면 바로 열어도 돼요(9편까지면 한 자리로 바로)
   function isUnambiguous(digits) {
-    return !products.some(function (p) { var s = String(p.no); return s.length > digits.length && s.indexOf(digits) === 0; });
+    return !products.filter(isNumbered).some(function (p) { var s = String(p.no); return s.length > digits.length && s.indexOf(digits) === 0; });
   }
 
   function searchOpen(no) {
@@ -485,8 +506,8 @@
 
   // 구매 클릭: 그리드(source=grid)와 상세(source=detail), 대표(variant=main)와 다른 선택지(alt-N)를 나눠 기록. 이동은 링크 기본 동작(새 탭)
   function trackBuy(a) {
-    var p = findByNo(parseInt(a.getAttribute("data-no"), 10));
-    if (p) track("buy_click", { no: p.no, space: p.space, source: a.getAttribute("data-source"), variant: a.getAttribute("data-variant") || "main", type: p.type, channel: p.channel });
+    var p = findByKey(attrKey(a));
+    if (p) track("buy_click", { no: keyOf(p), space: p.space, source: a.getAttribute("data-source"), variant: a.getAttribute("data-variant") || "main", type: p.type, channel: p.channel });
   }
 
   listEl.addEventListener("click", function (e) {
@@ -495,13 +516,13 @@
     var link = e.target.closest("a.tile-link");
     if (!link) return;
     e.preventDefault();
-    openDetail(parseInt(link.getAttribute("data-no"), 10), { source: "tile", push: true });
+    openDetail(attrKey(link), { source: "tile", push: true });
   });
 
   // ---------- boot ----------
   function initialNo() {
     var q = new URLSearchParams(location.search).get("no");
-    return parseNo(q) != null ? parseNo(q) : parseNo(location.hash);
+    return parseNo(q) != null ? parseNo(q) : parseKey(location.hash);
   }
 
   fetch(cfg.dataUrl || "data/products.json", { cache: "no-cache" })
@@ -511,15 +532,17 @@
       var list = Array.isArray(data) ? data : (data.products || []);
       sections = (Array.isArray(data) ? [] : (data.sections || [])).slice()
         .sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
-      products = list.slice().sort(function (a, b) { return b.no - a.no; });
+      // 릴스는 번호 큰 순, 번호 없는 카드뉴스는 뒤로
+      products = list.slice().sort(function (a, b) {
+        return (isNumbered(b) ? 1 : 0) - (isNumbered(a) ? 1 : 0) || (b.no || 0) - (a.no || 0);
+      });
       renderList();
       var no = initialNo();
       if (no != null) {
-        input.value = String(no);
-        clearBtn.hidden = false;
+        if (typeof no === "number") { input.value = String(no); clearBtn.hidden = false; }
         // ?no=3 도 #3 으로 바꿔 상세를 열어요
         // 뒤로가기로 시트가 닫히게: 기본 주소를 먼저 두고 그 위에 #N을 쌓아요
-        if (findByNo(no)) {
+        if (findByKey(no)) {
           try { history.replaceState(null, "", urlWithHash(null)); } catch (e) {}
           openDetail(no, { source: "deeplink", push: true });
         } else {

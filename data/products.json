@@ -6,7 +6,12 @@
       "tab": "아침·외출",
       "desc": "나가기 전 10분, 자꾸 뭔가 걸리적거릴 때.",
       "order": 1,
-      "products": [8, 6, 4]
+      "products": [
+        13,
+        8,
+        6,
+        4
+      ]
     },
     {
       "id": "kitchen",
@@ -14,7 +19,15 @@
       "tab": "주방",
       "desc": "조리대는 좁고, 둘 데는 늘 모자랄 때.",
       "order": 2,
-      "products": [10, 5, 7, 3, 9]
+      "products": [
+        11,
+        14,
+        10,
+        5,
+        7,
+        3,
+        9
+      ]
     },
     {
       "id": "scattered",
@@ -22,15 +35,33 @@
       "tab": "흩어지는 것",
       "desc": "충전선도 밀대도, 쓰고 나면 어디 갔는지 모를 때.",
       "order": 3,
-      "products": [1, 2]
+      "products": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "bath",
+      "name": "욕실·위생",
+      "tab": "욕실",
+      "desc": "맨손으로 만지기 찝찝한 곳, 손 안 대고 해결할 때.",
+      "order": 4,
+      "products": [
+        15,
+        16
+      ]
     },
     {
       "id": "cold",
       "name": "날 추워질 때",
       "tab": "추워질 때",
       "desc": "창은 닫았는데 서늘하고, 집이 칙칙해 보일 때.",
-      "order": 4,
-      "products": [11, 12]
+      "order": 5,
+      "products": [
+        12,
+        "card-pungji",
+        "card-switch"
+      ]
     }
   ],
   "products": [
@@ -285,6 +316,131 @@
     },
     {
       "no": 11,
+      "title": "접시 꽂이 정리대",
+      "brand": "존글로벌",
+      "option": "스텐 실버 2개",
+      "problem": "접시 하나 꺼내려다 위에 쌓인 접시 와르르 무너진 적 있죠?",
+      "solution": "접시를 쌓지 않고 세워 꽂는 스텐 정리대라, 필요한 한 장만 쏙 빼요.",
+      "tip": [],
+      "badges": [
+        "스텐",
+        "2개 세트"
+      ],
+      "space": "주방",
+      "price": null,
+      "priceText": "5천 원대",
+      "image": "images/11.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jpuMu9JfDU",
+      "channel": "sasohan-11",
+      "date": "2026-12-11"
+    },
+    {
+      "no": 12,
+      "title": "에어컨 배관 구멍 퍼티",
+      "brand": "",
+      "option": "4개",
+      "problem": "에어컨 배관 구멍으로 겨울마다 찬바람 들이치죠?",
+      "solution": "배관 구멍 틈을 손으로 메우는 퍼티라, 휴지·테이프 대신 외풍과 벌레를 막아요.",
+      "tip": [],
+      "badges": [
+        "외풍·벌레 차단"
+      ],
+      "space": "거실",
+      "price": 7030,
+      "image": "images/12.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-12",
+      "date": "2026-12-12"
+    },
+    {
+      "no": 13,
+      "title": "현관 무선 LED 바",
+      "brand": "",
+      "option": "40cm 3색 · 충전식",
+      "problem": "현관 불 켜러 가는 게 귀찮은 밤, 있으시죠?",
+      "solution": "자석으로 붙이는 충전식 LED 바라, 타공·배선 없이 현관을 밝혀요.",
+      "tip": [],
+      "badges": [
+        "무타공",
+        "충전식"
+      ],
+      "space": "현관",
+      "price": 6990,
+      "image": "images/13.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-13",
+      "date": "2026-12-12"
+    },
+    {
+      "no": 14,
+      "title": "무선 마늘 다지기",
+      "brand": "",
+      "option": "6중날 250ml · 충전식",
+      "problem": "마늘 다질 때마다 손목 아프고, 손에 냄새 배는 거 싫으시죠?",
+      "solution": "버튼 한 번에 6중날이 다져 주는 무선 충전식 다지기예요.",
+      "tip": [],
+      "badges": [
+        "무선",
+        "6중날"
+      ],
+      "space": "주방",
+      "price": 18900,
+      "image": "images/14.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-14",
+      "date": "2026-12-13"
+    },
+    {
+      "no": 15,
+      "title": "변기 UV-C 살균등",
+      "brand": "",
+      "option": "뚜껑 부착형 · USB-C 충전",
+      "problem": "변기 뚜껑 만질 때마다 찝찝하고, 냄새도 계속 신경 쓰이시죠?",
+      "solution": "변기 뚜껑 안쪽에 붙이는 UV-C 살균등이에요. USB-C로 충전해요.",
+      "tip": [],
+      "badges": [
+        "무타공",
+        "자동 점등"
+      ],
+      "space": "욕실",
+      "price": 14000,
+      "image": "images/15.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-15",
+      "date": "2026-12-14"
+    },
+    {
+      "no": 16,
+      "title": "투명 무타공 후크",
+      "brand": "",
+      "option": "40개입",
+      "problem": "변기 뚜껑, 손잡이 없는 문짝… 맨손으로 잡기 찝찝하신 데 있으시죠?",
+      "solution": "손잡이 없는 곳에 붙여 손잡이처럼 잡는 투명 무타공 후크예요.",
+      "tip": [],
+      "badges": [
+        "무타공",
+        "40개입"
+      ],
+      "space": "욕실",
+      "price": 3420,
+      "image": "images/16.jpg",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-16",
+      "date": "2026-12-14"
+    },
+    {
       "title": "창문 틈 풍지판",
       "brand": "",
       "option": "",
@@ -299,15 +455,15 @@
       ],
       "space": "창문",
       "price": null,
-      "image": "images/11.jpg",
+      "image": "images/card-pungji.jpg",
       "type": "coupang",
       "format": "cardnews",
       "link": "TODO",
-      "channel": "sasohan-11",
-      "date": ""
+      "channel": "sasohan-card-pungji",
+      "date": "",
+      "id": "card-pungji"
     },
     {
-      "no": 12,
       "title": "스위치 커버",
       "brand": "",
       "option": "",
@@ -317,11 +473,11 @@
       "badges": [],
       "space": "현관",
       "price": null,
-      "image": "images/12.jpg",
+      "image": "images/card-switch.jpg",
       "type": "coupang",
       "format": "cardnews",
       "link": "TODO",
-      "channel": "sasohan-12",
+      "channel": "sasohan-card-switch",
       "date": "",
       "imageNote": "카드 속 사진은 연출 이미지예요.",
       "sizeGuide": {
@@ -340,7 +496,8 @@
             "0.4~0.9cm"
           ]
         ]
-      }
+      },
+      "id": "card-switch"
     }
   ]
 }
