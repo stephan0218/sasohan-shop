@@ -36,6 +36,7 @@
       "desc": "충전선도 밀대도, 쓰고 나면 어디 갔는지 모를 때.",
       "order": 3,
       "products": [
+        17,
         1,
         2
       ]
@@ -352,7 +353,7 @@
       "image": "images/12.jpg",
       "type": "coupang",
       "format": "reels",
-      "link": "TODO",
+      "link": "https://link.coupang.com/a/jvj4PyT9NI",
       "channel": "sasohan-12",
       "date": "2026-12-12"
     },
@@ -394,7 +395,7 @@
       "image": "images/14.jpg",
       "type": "coupang",
       "format": "reels",
-      "link": "TODO",
+      "link": "https://link.coupang.com/a/jvj52CqjNQ",
       "channel": "sasohan-14",
       "date": "2026-12-13"
     },
@@ -415,7 +416,7 @@
       "image": "images/15.jpg",
       "type": "coupang",
       "format": "reels",
-      "link": "TODO",
+      "link": "https://link.coupang.com/a/jvj7jkW4GH",
       "channel": "sasohan-15",
       "date": "2026-12-14"
     },
@@ -436,9 +437,31 @@
       "image": "images/16.jpg",
       "type": "coupang",
       "format": "reels",
-      "link": "TODO",
+      "link": "https://link.coupang.com/a/jvj8zo4waO",
       "channel": "sasohan-16",
       "date": "2026-12-14"
+    },
+    {
+      "no": 17,
+      "title": "일자형 3구 콘센트",
+      "brand": "",
+      "option": "선 없는 일자형 3구",
+      "problem": "소파 뒤 콘센트 때문에 가구를 벽에서 띄워 두셨죠?",
+      "solution": "콘센트에 바로 꽂는 납작한 일자형 3구라, 소파·침대를 벽에 딱 붙여요.",
+      "tip": [],
+      "badges": [
+        "선 없음",
+        "로켓배송"
+      ],
+      "space": "거실",
+      "price": 5000,
+      "image": "images/17.jpg",
+      "imagePosition": "center 70%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jvkaobl3L2",
+      "channel": "sasohan-17",
+      "date": "2026-12-15"
     },
     {
       "title": "창문 틈 풍지판",
