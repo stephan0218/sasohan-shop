@@ -204,10 +204,10 @@
   function sectionProducts(s) {
     return buyableFirst((s.products || []).map(findByKey).filter(Boolean));
   }
-  // 업로드 최신순 = 번호 큰 순(번호를 릴스 업로드 순서로 매겨요). 구매 가능한 것부터 3개. 카드뉴스는 빼요
+  // 업로드 최신순 = 번호 큰 순(번호를 릴스 업로드 순서로 매겨요). 링크가 아직 없어도 최신 3개를 그대로("준비 중"으로). 카드뉴스는 빼요
   function latestProducts() {
     var byNew = products.filter(isNumbered).sort(function (a, b) { return b.no - a.no; });
-    return buyableFirst(byNew).slice(0, LATEST_COUNT);
+    return byNew.slice(0, LATEST_COUNT);
   }
   function sectionsOf(no) {
     return sections.filter(function (s) { return (s.products || []).indexOf(no) >= 0; });

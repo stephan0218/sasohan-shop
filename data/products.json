@@ -48,6 +48,8 @@
       "desc": "맨손으로 만지기 찝찝한 곳, 손 안 대고 해결할 때.",
       "order": 4,
       "products": [
+        18,
+        19,
         15,
         16
       ]
@@ -462,6 +464,50 @@
       "link": "https://link.coupang.com/a/jvkaobl3L2",
       "channel": "sasohan-17",
       "date": "2026-12-15"
+    },
+    {
+      "no": 18,
+      "title": "변기 물청소 스프레이건",
+      "brand": "",
+      "option": "스프레이건 + 코일호스 + T밸브",
+      "problem": "변기 안쪽 물때, 아직도 솔로 박박 문지르세요?",
+      "solution": "변기 옆 급수 밸브에 공구 없이 연결해, 방아쇠만 당기면 물줄기로 안쪽·바닥 물때를 씻어 내요.",
+      "tip": [],
+      "badges": [
+        "공구 없이 설치",
+        "로켓배송"
+      ],
+      "space": "욕실",
+      "price": 9500,
+      "image": "images/18.jpg",
+      "imagePosition": "center 50%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "https://link.coupang.com/a/jwp6tkP2zI",
+      "channel": "sasohan-18",
+      "date": "2026-12-16"
+    },
+    {
+      "no": 19,
+      "title": "롤러 손빨래판",
+      "brand": "",
+      "option": "롤러 포함 · 핑크(영상 속 그린과 같은 제품)",
+      "problem": "겨울 니트 손빨래, 손목 나가시죠?",
+      "solution": "세면대 위에 올려 두고 롤러로 밀기만 하는 손빨래판이라, 손목 부담이 줄어요.",
+      "tip": [],
+      "badges": [
+        "세면대 위",
+        "롤러 보관 칸"
+      ],
+      "space": "욕실",
+      "price": null,
+      "image": "images/19.jpg",
+      "imagePosition": "center 70%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-19",
+      "date": "2026-12-16"
     },
     {
       "title": "창문 틈 풍지판",
