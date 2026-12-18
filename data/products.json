@@ -20,6 +20,7 @@
       "desc": "조리대는 좁고, 둘 데는 늘 모자랄 때.",
       "order": 2,
       "products": [
+        20,
         11,
         14,
         10,
@@ -48,6 +49,7 @@
       "desc": "맨손으로 만지기 찝찝한 곳, 손 안 대고 해결할 때.",
       "order": 4,
       "products": [
+        21,
         18,
         19,
         15,
@@ -508,6 +510,50 @@
       "link": "TODO",
       "channel": "sasohan-19",
       "date": "2026-12-16"
+    },
+    {
+      "no": 20,
+      "title": "양면 스텐 도마",
+      "brand": "",
+      "option": "양면 스텐 · ㄱ자 걸침형(인덕션 커버 겸용)",
+      "problem": "칼자국 남는 도마, 아직 쓰세요?",
+      "solution": "칼자국 틈 없는 스텐 면이라 물로 한 번에 씻기고, 조리대에 걸쳐 인덕션 위에서도 써요. 양면이라 고기·채소 면을 나눠 쓰기 좋아요.",
+      "tip": [],
+      "badges": [
+        "양면",
+        "인덕션 커버 겸용"
+      ],
+      "space": "주방",
+      "price": 19900,
+      "image": "images/20.jpg",
+      "imagePosition": "center 60%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-20",
+      "date": "2026-12-18"
+    },
+    {
+      "no": 21,
+      "title": "배수구 거품 클리너",
+      "brand": "",
+      "option": "1,000mL 1+1",
+      "problem": "배수구 안쪽 때, 솔로 닦으세요?",
+      "solution": "배수구에 대고 누르면 거품이 안쪽까지 차올라, 솔 없이 냄새·때를 잡아요. 30분 두었다가 물로 헹구면 끝이에요.",
+      "tip": [],
+      "badges": [
+        "솔 없이",
+        "1+1"
+      ],
+      "space": "욕실",
+      "price": 12700,
+      "image": "images/21.jpg",
+      "imagePosition": "center 30%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-21",
+      "date": "2026-12-18"
     },
     {
       "title": "창문 틈 풍지판",
