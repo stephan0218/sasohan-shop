@@ -63,6 +63,7 @@
       "desc": "창은 닫았는데 서늘하고, 집이 칙칙해 보일 때.",
       "order": 5,
       "products": [
+        22,
         12,
         "card-pungji",
         "card-switch"
@@ -554,6 +555,28 @@
       "link": "TODO",
       "channel": "sasohan-21",
       "date": "2026-12-18"
+    },
+    {
+      "no": 22,
+      "title": "우드픽스 가구 흠집 복원 스틱",
+      "brand": "오공",
+      "option": "밝은색 4.5g×3개입 · 밝은색·중간색·어두운색·가장 어두운색 중 가구 톤에 맞게 선택",
+      "problem": "원목 가구 긁힌 자국, 그냥 두세요?",
+      "solution": "긁힌 자국에 스틱을 문지르고 카드로 밀면 원목 가구·마루 흠집이 감쪽같이 가려져요. 가구 톤에 맞는 색을 골라 쓰면 돼요.",
+      "tip": [],
+      "badges": [
+        "문지르고 밀면 끝",
+        "4가지 색"
+      ],
+      "space": "거실",
+      "price": 5140,
+      "image": "images/22.jpg",
+      "imagePosition": "center 30%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-22",
+      "date": "2026-12-19"
     },
     {
       "title": "창문 틈 풍지판",
