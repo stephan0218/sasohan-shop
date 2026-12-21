@@ -51,6 +51,7 @@
       "desc": "맨손으로 만지기 찝찝한 곳, 손 안 대고 해결할 때.",
       "order": 4,
       "products": [
+        25,
         21,
         18,
         19,
@@ -625,6 +626,30 @@
       "link": "TODO",
       "channel": "sasohan-24",
       "date": "2026-12-20"
+    },
+    {
+      "no": 25,
+      "title": "3in1 매직 스크래퍼 실리콘 세트",
+      "brand": "",
+      "option": "스크래퍼·헤라·갈고리 + 무초산 백색 실리콘 100ml",
+      "problem": "욕실·싱크대 실리콘, 락스로 닦아도 금세 다시 까매지시죠?",
+      "solution": "묵은 실리콘은 스크래퍼로 통째로 걷어내고, 새 실리콘은 헤라로 쓱 밀어 매끈하게 마감돼요.",
+      "tip": [
+        "물기를 완전히 말린 뒤 시공하고, 새 실리콘을 붙인 뒤 24시간은 건조해 주세요."
+      ],
+      "badges": [
+        "3in1",
+        "로켓배송"
+      ],
+      "space": "욕실",
+      "price": 10800,
+      "image": "images/25.jpg",
+      "imagePosition": "center 40%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-25",
+      "date": "2026-12-21"
     },
     {
       "title": "창문 틈 풍지판",
