@@ -7,6 +7,7 @@
       "desc": "나가기 전 10분, 자꾸 뭔가 걸리적거릴 때.",
       "order": 1,
       "products": [
+        24,
         13,
         8,
         6,
@@ -600,6 +601,30 @@
       "link": "TODO",
       "channel": "sasohan-23",
       "date": "2026-12-19"
+    },
+    {
+      "no": 24,
+      "title": "아치형 가방 걸이",
+      "brand": "살림의기술",
+      "option": "10개입 · 개당 365원",
+      "problem": "옷장에 가방 걸 자리, 없으시죠?",
+      "solution": "옷장 봉에 아치형 걸이를 걸고 가방 끈만 올리면 한 줄로 깔끔하게 정리돼요. 가방뿐 아니라 모자·벨트·스카프까지 걸려요.",
+      "tip": [
+        "무거운 가방일수록 봉 안쪽에 걸고, 가방 끈은 아치에 넓게 펴서 걸어주세요."
+      ],
+      "badges": [
+        "10개입",
+        "로켓배송"
+      ],
+      "space": "옷장",
+      "price": 3650,
+      "image": "images/24.jpg",
+      "imagePosition": "center 35%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-24",
+      "date": "2026-12-20"
     },
     {
       "title": "창문 틈 풍지판",
