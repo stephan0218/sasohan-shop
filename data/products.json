@@ -7,6 +7,7 @@
       "desc": "나가기 전 10분, 자꾸 뭔가 걸리적거릴 때.",
       "order": 1,
       "products": [
+        26,
         24,
         13,
         8,
@@ -66,6 +67,7 @@
       "desc": "창은 닫았는데 서늘하고, 집이 칙칙해 보일 때.",
       "order": 5,
       "products": [
+        27,
         22,
         12,
         "card-pungji",
@@ -650,6 +652,54 @@
       "link": "TODO",
       "channel": "sasohan-25",
       "date": "2026-12-21"
+    },
+    {
+      "no": 26,
+      "title": "투명 바지 밑단 기장 클립",
+      "brand": "",
+      "option": "10개입 · 개당 390원",
+      "problem": "바지 기장 수선, 아직도 수선소 맡기시죠?",
+      "solution": "밑단을 접어 투명 클립으로 톡 찝으면 수선 없이 기장이 정리돼요. 투명해서 밖에서 티가 안 나요.",
+      "tip": [
+        "두꺼운 청바지보다 슬랙스·면바지에 잘 맞고, 접은 밑단을 펴서 클립에 단단히 물려 주세요."
+      ],
+      "badges": [
+        "10개입",
+        "로켓배송"
+      ],
+      "space": "옷장",
+      "price": 3900,
+      "image": "images/26.jpg",
+      "imagePosition": "center 50%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-26",
+      "date": "2026-12-22"
+    },
+    {
+      "no": 27,
+      "title": "벨크로 창문 방풍 비닐",
+      "brand": "",
+      "option": "투명 PEVA 필름 · 80×120 기준 가격, 창 크기별 사이즈 옵션",
+      "problem": "바람 불 때마다 미닫이창이 빵빵 부풀고, 틈새로 외풍 들어오시죠?",
+      "solution": "벨크로 테두리를 창틀에 툭 붙이면 끝이에요. 빛은 그대로 통과해서 미닫이창·베란다·현관 바람막이로 좋아요.",
+      "tip": [
+        "창 가로×세로를 실측한 뒤 옵션을 고르고, 필름으로 덮은 창은 다른 창으로 환기해 주세요."
+      ],
+      "badges": [
+        "사이즈 옵션",
+        "로켓배송"
+      ],
+      "space": "창문",
+      "price": 8170,
+      "image": "images/27.jpg",
+      "imagePosition": "center 35%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-27",
+      "date": "2026-12-22"
     },
     {
       "title": "창문 틈 풍지판",
