@@ -22,6 +22,7 @@
       "desc": "조리대는 좁고, 둘 데는 늘 모자랄 때.",
       "order": 2,
       "products": [
+        29,
         23,
         20,
         11,
@@ -67,6 +68,7 @@
       "desc": "창은 닫았는데 서늘하고, 집이 칙칙해 보일 때.",
       "order": 5,
       "products": [
+        28,
         27,
         22,
         12,
@@ -700,6 +702,54 @@
       "link": "TODO",
       "channel": "sasohan-27",
       "date": "2026-12-22"
+    },
+    {
+      "no": 28,
+      "title": "스테인 와이프 패딩 얼룩 제거 휴대용 티슈",
+      "brand": "IBEYA",
+      "option": "20매×3개",
+      "problem": "패딩에 묻은 화장품 얼룩, 세탁소 맡겨도 그대로였다면?",
+      "solution": "휴대용 티슈로 패딩·의류·신발 얼룩을 바로 닦아요. 드라이 맡기기 전에 간편하게 케어해요.",
+      "tip": [
+        "세게 문지르기보다 톡톡 두드리듯 닦고, 넓은 자리는 새 티슈로 나눠 닦아 주세요."
+      ],
+      "badges": [
+        "20매×3개",
+        "로켓배송"
+      ],
+      "space": "옷장",
+      "price": 18900,
+      "image": "images/28.jpg",
+      "imagePosition": "center 35%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-28",
+      "date": "2026-12-23"
+    },
+    {
+      "no": 29,
+      "title": "싱크대 실리콘 물막이",
+      "brand": "",
+      "option": "높이 10cm · 가장 짧은 길이 기준 가격, 싱크대 길이별 옵션",
+      "problem": "설거지할 때마다 옷 앞이랑 바닥이 물바다 되시죠?",
+      "solution": "싱크대 가장자리에 툭 올려놓으면 흡착되고, 높이 10cm라 튀는 물이 안쪽으로 흘러가요.",
+      "tip": [
+        "싱크대 가장자리 길이를 재서 맞는 옵션을 고르고, 물때가 생기면 분리해서 씻어 말려 주세요."
+      ],
+      "badges": [
+        "길이 옵션",
+        "로켓배송"
+      ],
+      "space": "주방",
+      "price": 9500,
+      "image": "images/29.jpg",
+      "imagePosition": "center 45%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-29",
+      "date": "2026-12-23"
     },
     {
       "title": "창문 틈 풍지판",
