@@ -7,6 +7,7 @@
       "desc": "나가기 전 10분, 자꾸 뭔가 걸리적거릴 때.",
       "order": 1,
       "products": [
+        30,
         26,
         24,
         13,
@@ -41,7 +42,7 @@
       "desc": "충전선도 밀대도, 쓰고 나면 어디 갔는지 모를 때.",
       "order": 3,
       "products": [
-        30,
+        31,
         17,
         1,
         2
@@ -754,6 +755,31 @@
     },
     {
       "no": 30,
+      "title": "노버클 허리 조절 벨트",
+      "brand": "",
+      "option": "2개입 · 개당 2,345원",
+      "problem": "바지 허리 수선, 매번 돈 내고 계셨죠?",
+      "solution": "버클 대신 고무줄처럼 당겨서 허리 둘레를 조절해요. 수선 없이 바지 사이즈를 줄이고, 버클이 없어 앉아도 배를 덜 조여요.",
+      "tip": [
+        "한쪽만 달아도 충분하고, 더 조이고 싶으면 양쪽에 달아 주세요."
+      ],
+      "badges": [
+        "2개입",
+        "로켓배송"
+      ],
+      "space": "옷장",
+      "price": 4690,
+      "image": "images/30.jpg",
+      "imagePosition": "center 50%",
+      "type": "coupang",
+      "format": "reels",
+      "link": "TODO",
+      "channel": "sasohan-30",
+      "date": "2026-12-24",
+      "dayOrder": 1
+    },
+    {
+      "no": 31,
       "title": "실리콘 매직 빗자루 + 거치대 세트",
       "brand": "",
       "option": "빗자루+거치대 · 타월 별매",
@@ -768,12 +794,12 @@
       ],
       "space": "거실",
       "price": 7900,
-      "image": "images/30.jpg",
+      "image": "images/31.jpg",
       "imagePosition": "center 55%",
       "type": "coupang",
       "format": "reels",
       "link": "TODO",
-      "channel": "sasohan-30",
+      "channel": "sasohan-31",
       "date": "2026-12-24"
     },
     {
